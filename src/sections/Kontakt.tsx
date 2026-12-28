@@ -28,14 +28,14 @@ export function Kontakt() {
       <Container className="relative">
         <Reveal>
           <h2 className="text-4xl font-extrabold md:text-5xl">{ui.contact.title}</h2>
-          <p className="mt-4 max-w-2xl text-lg text-body">{ui.contact.intro}</p>
+          <p className="mt-4 max-w-2xl text-xl text-body">{ui.contact.intro}</p>
         </Reveal>
         <Reveal delay={0.15}>
           <Card className="mt-12 bg-white shadow-md">
             <CardContent className="grid gap-x-12 gap-y-8 p-8 sm:grid-cols-2 lg:grid-cols-3">
               {rows.map((r) => (
                 <div key={r.label}>
-                  <p className="text-xs uppercase tracking-widest text-neutral-500">{r.label}</p>
+                  <p className="text-sm uppercase tracking-widest text-neutral-500">{r.label}</p>
                   <p className="mt-2 whitespace-pre-line text-lg text-ink">{r.value}</p>
                 </div>
               ))}

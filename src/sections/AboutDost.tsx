@@ -33,13 +33,13 @@ export function AboutDost({ showMore = true }: { showMore?: boolean }) {
           {/* Left: heading + points + cards */}
           <div>
             <Reveal>
-              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
+              <p className="flex items-center gap-3 text-base font-semibold uppercase tracking-[0.2em] text-brand">
                 <span className="h-px w-8 bg-brand" />
                 {ui.about.eyebrow}
               </p>
               <h2 className="mt-4 text-4xl font-extrabold md:text-5xl">{ui.about.title}</h2>
               <p className="mt-2 text-2xl font-semibold text-body">{ui.about.subtitle}</p>
-              <p className="mt-5 max-w-xl text-lg text-body">{ui.about.body}</p>
+              <p className="mt-5 max-w-xl text-xl text-body">{ui.about.body}</p>
             </Reveal>
 
             <Reveal delay={0.1}>
@@ -71,7 +71,7 @@ export function AboutDost({ showMore = true }: { showMore?: boolean }) {
               </ul>
             </Reveal>
 
-            <div className="mt-9 grid gap-5 sm:grid-cols-2">
+            <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <Reveal delay={0.15}>
                 <div className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
                   <div>
@@ -82,11 +82,11 @@ export function AboutDost({ showMore = true }: { showMore?: boolean }) {
                       </svg>
                     </span>
                     <h3 className="mt-4 text-2xl font-bold text-ink">{ui.about.hoursTitle}</h3>
-                    <p className="mt-1 text-body">{ui.about.hoursValue}</p>
+                    <p className="mt-1 text-lg text-body">{ui.about.hoursValue}</p>
                   </div>
                   <Link
                     to="/kontakt"
-                    className={cn(buttonVariants(), "mt-5 w-fit rounded-full bg-brand px-5 text-white hover:bg-brand/90")}
+                    className={cn(buttonVariants(), "mt-5 h-auto min-h-11 w-fit max-w-full rounded-full bg-brand px-5 py-2 text-base whitespace-normal text-white hover:bg-brand/90")}
                   >
                     {ui.about.book}
                   </Link>
@@ -104,9 +104,9 @@ export function AboutDost({ showMore = true }: { showMore?: boolean }) {
                   {showMore && (
                     <Link
                       to="/ueber-uns"
-                      className={cn(buttonVariants(), "mt-5 w-fit rounded-full bg-brand px-5 text-white hover:bg-brand/90")}
+                      className={cn(buttonVariants(), "mt-5 h-auto min-h-11 w-fit max-w-full rounded-full bg-brand px-5 py-2 text-base whitespace-normal text-white hover:bg-brand/90")}
                     >
-                      {ui.about.more} <span aria-hidden="true" className="ml-1">+</span>
+                      {ui.about.more}
                     </Link>
                   )}
                 </div>

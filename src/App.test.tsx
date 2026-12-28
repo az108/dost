@@ -19,6 +19,14 @@ describe("routes", () => {
     expect(screen.getAllByText(/Dr\. Dost/i).length).toBeGreaterThan(0)
   })
 
+  it("links the hero photo to the gallery, which has its own route", () => {
+    const { unmount } = renderAt("/")
+    expect(screen.getByRole("link", { name: /Zur Galerie/ })).toHaveAttribute("href", "/galerie")
+    unmount()
+    renderAt("/galerie")
+    expect(screen.getByRole("heading", { name: "Galerie", level: 1 })).toBeInTheDocument()
+  })
+
   it("renders the treatments landing with the treatment areas", () => {
     renderAt("/behandlungen")
     // German is the default language; each area title should appear.

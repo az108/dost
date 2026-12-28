@@ -26,9 +26,9 @@ export default function Aesthetik() {
         <GradientBackdrop />
         <Container>
           <Reveal className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{ui.aesthetic.eyebrow}</p>
+            <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">{ui.aesthetic.eyebrow}</p>
             <h1 className="mt-3 text-5xl font-extrabold md:text-6xl">{ui.aesthetic.title}</h1>
-            <p className="mt-5 text-lg text-body">{ui.aesthetic.intro}</p>
+            <p className="mt-5 text-xl text-body">{ui.aesthetic.intro}</p>
             <Link
               to="/kontakt"
               className={cn(buttonVariants({ size: "lg" }), "mt-8 rounded-full bg-brand px-8 text-white hover:bg-brand/90")}
@@ -52,8 +52,8 @@ export default function Aesthetik() {
                     {Sparkle}
                   </span>
                   <h2 className="mt-6 text-xl font-bold text-ink group-hover:text-brand">{t(item.title)}</h2>
-                  <p className="mt-3 flex-1 text-body">{t(item.summary)}</p>
-                  <p className="mt-5 text-sm font-semibold text-brand">
+                  <p className="mt-3 flex-1 text-lg text-body">{t(item.summary)}</p>
+                  <p className="mt-5 text-base font-semibold text-brand">
                     {ui.aesthetic.learnMore}
                     <span aria-hidden="true" className="ml-1">→</span>
                   </p>

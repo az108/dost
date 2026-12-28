@@ -26,9 +26,9 @@ export default function Contact() {
         <GradientBackdrop />
         <Container>
           <Reveal className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{ui.nav.contact}</p>
+            <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">{ui.nav.contact}</p>
             <h1 className="mt-3 text-5xl font-extrabold md:text-6xl">{ui.contact.title}</h1>
-            <p className="mt-5 text-lg text-body">{ui.contact.intro}</p>
+            <p className="mt-5 text-xl text-body">{ui.contact.intro}</p>
           </Reveal>
         </Container>
       </section>
@@ -47,7 +47,7 @@ export default function Contact() {
                 <CardContent className="grid gap-y-6 p-8">
                   {rows.map((r) => (
                     <div key={r.label}>
-                      <p className="text-xs uppercase tracking-widest text-neutral-500">{r.label}</p>
+                      <p className="text-sm uppercase tracking-widest text-neutral-500">{r.label}</p>
                       <p className="mt-1 whitespace-pre-line text-lg text-ink">
                         {r.isEmail ? (
                           <a

@@ -21,6 +21,7 @@ export function allRoutes(): string[] {
     ...aestheticTreatments.map((t) => `/aesthetik/${t.slug}`),
     "/ueber-uns",
     "/bewertungen",
+    "/galerie",
     "/kontakt",
     ...fachbereiche.map((f) => `/fachbereiche/${f.slug}`),
     "/impressum",

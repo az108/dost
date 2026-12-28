@@ -65,6 +65,15 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
 }
 
+/* Long German compounds ("Behandlungsgebiete") must break on phones instead of
+   running off the screen. */
+@media (width < 40rem) {
+  h1, h2, h3, h4 {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);

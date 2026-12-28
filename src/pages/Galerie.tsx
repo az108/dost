@@ -13,8 +13,8 @@ export default function Galerie() {
   useSeo({
     title: ui.gallery.title,
     description:
-      "Einblicke in die Praxis von Dr. med. univ. Dost Mohammad in Magersdorf – Sprechzimmer, Behandlungsräume und moderne medizinische Ausstattung.",
-    keywords: ["Praxis Galerie", "Praxisräume Magersdorf"],
+      "Einblicke in die Praxis von Dr. med. univ. Dost Mohammad in Landshut mit Sprechzimmer, Behandlungsräumen und moderner medizinischer Ausstattung.",
+    keywords: ["Praxis Galerie", "Praxisräume Landshut"],
   })
 
   const [active, setActive] = useState<number | null>(null)
@@ -46,11 +46,11 @@ export default function Galerie() {
       <Container>
         <div className="py-14">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
+            <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">
               {ui.gallery.eyebrow}
             </p>
             <h1 className="mt-3 text-5xl font-extrabold md:text-6xl">{ui.gallery.title}</h1>
-            <p className="mt-4 max-w-2xl text-lg text-body">{ui.gallery.intro}</p>
+            <p className="mt-4 max-w-2xl text-xl text-body">{ui.gallery.intro}</p>
           </Reveal>
 
           <div className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3">

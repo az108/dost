@@ -6,7 +6,7 @@ export const arzt: {
   intro: Loc<string[]>
   bio: Loc<string[]>
 } = {
-  name: "Dr. med. univ. Dost Mohammad",
+  name: "Dr. med. univ. (Wien) Dost Mohammad",
   qualifications: {
     de: "Praktischer Arzt, Notfallmedizin, Naturheilverfahren und Akupunktur",
     en: "General practitioner, emergency medicine, naturopathy and acupuncture",

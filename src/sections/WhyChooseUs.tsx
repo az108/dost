@@ -26,7 +26,7 @@ export function WhyChooseUs() {
     <section className="relative overflow-hidden bg-wash py-24">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{ui.why.eyebrow}</p>
+          <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">{ui.why.eyebrow}</p>
           <h2 className="mt-3 text-4xl font-extrabold md:text-5xl">{ui.why.title}</h2>
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -37,7 +37,7 @@ export function WhyChooseUs() {
                   {ICONS[i]}
                 </span>
                 <h3 className="mt-6 text-xl font-bold text-ink">{c.title}</h3>
-                <p className="mt-3 text-body">{c.text}</p>
+                <p className="mt-3 text-lg text-body">{c.text}</p>
               </div>
             </Reveal>
           ))}

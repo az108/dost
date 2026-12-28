@@ -20,9 +20,9 @@ export default function Treatments() {
         <GradientBackdrop />
         <Container>
           <Reveal className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{ui.treatments.eyebrow}</p>
-            <h1 className="mt-3 text-5xl font-extrabold md:text-6xl">{ui.treatments.title}</h1>
-            <p className="mt-5 text-lg text-body">{ui.treatments.intro}</p>
+            <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">{ui.treatments.eyebrow}</p>
+            <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl md:text-6xl">{ui.treatments.title}</h1>
+            <p className="mt-5 text-xl text-body">{ui.treatments.intro}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-8 max-w-2xl">
@@ -46,9 +46,9 @@ export default function Treatments() {
                     <span className="grid size-14 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                       <AreaIcon name={area.icon} />
                     </span>
-                    <h2 className="mt-6 text-2xl font-bold text-ink">{t(area.title)}</h2>
-                    <p className="mt-2 flex-1 text-body">{t(area.excerpt)}</p>
-                    <p className="mt-5 text-sm font-semibold text-brand">
+                    <h2 className="mt-6 text-2xl font-bold break-words hyphens-auto text-ink">{t(area.title)}</h2>
+                    <p className="mt-2 flex-1 text-lg text-body">{t(area.excerpt)}</p>
+                    <p className="mt-5 text-base font-semibold text-brand">
                       {count > 0 ? `${count} ${ui.common.diseases}` : ui.treatments.soon}
                       <span aria-hidden="true" className="ml-1">→</span>
                     </p>

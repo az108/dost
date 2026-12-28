@@ -18,13 +18,13 @@ export function Arzt() {
           </Reveal>
           <div>
             <Reveal>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
+              <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">
                 {ui.arzt.eyebrow}
               </p>
               <h2 className="mt-3 text-4xl font-extrabold md:text-5xl">{arzt.name}</h2>
               <p className="mt-2 text-lg text-info-ink">{t(arzt.qualifications)}</p>
             </Reveal>
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-body">
+            <div className="mt-8 space-y-5 text-xl leading-relaxed text-body">
               {[...t(arzt.intro), ...t(arzt.bio)].map((p, i) => (
                 <Reveal key={i} delay={0.1 + i * 0.05}>
                   <p>{p}</p>

@@ -38,9 +38,9 @@ export default function TreatmentArea() {
             <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-brand text-white shadow-lg shadow-brand/20">
               <AreaIcon name={area.icon} className="size-8" />
             </span>
-            <div>
-              <h1 className="text-4xl font-extrabold md:text-5xl">{t(area.title)}</h1>
-              <p className="mt-2 max-w-2xl text-lg text-body">{t(area.excerpt)}</p>
+            <div className="min-w-0">
+              <h1 className="text-3xl font-extrabold break-words hyphens-auto sm:text-4xl md:text-5xl">{t(area.title)}</h1>
+              <p className="mt-2 max-w-2xl text-xl text-body">{t(area.excerpt)}</p>
             </div>
           </div>
         </Container>
@@ -61,11 +61,11 @@ export default function TreatmentArea() {
                     to={diseasePath(area.slug, d.slug)}
                     className="group flex h-full items-start justify-between gap-4 rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg"
                   >
-                    <span>
+                    <span className="min-w-0 break-words hyphens-auto">
                       <span className="block text-lg font-semibold text-ink group-hover:text-brand">
                         {t(d.title)}
                       </span>
-                      <span className="mt-1 block text-sm text-body">{t(d.summary)}</span>
+                      <span className="mt-1 block text-base text-body">{t(d.summary)}</span>
                     </span>
                     <IcdBadge code={d.icd10} />
 

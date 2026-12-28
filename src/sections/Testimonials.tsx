@@ -13,7 +13,7 @@ export function Testimonials() {
     <section className="relative overflow-hidden bg-wash py-24">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{ui.testimonials.eyebrow}</p>
+          <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">{ui.testimonials.eyebrow}</p>
           <h2 className="mt-3 text-4xl font-extrabold md:text-5xl">{ui.testimonials.title}</h2>
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-3">

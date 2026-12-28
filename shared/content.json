@@ -12,7 +12,7 @@
     }
   },
   "arzt": {
-    "name": "Dr. med. univ. Dost Mohammad",
+    "name": "Dr. med. univ. (Wien) Dost Mohammad",
     "qualifications": {
       "de": "Praktischer Arzt, Notfallmedizin, Naturheilverfahren und Akupunktur",
       "en": "General practitioner, emergency medicine, naturopathy and acupuncture"
@@ -793,6 +793,13 @@
     },
     {
       "image": "galerie/sprechzimmer-04.jpg",
+      "alt": {
+        "de": "Sprechzimmer der Praxis Dr. Dost",
+        "en": "Consultation room at Dr. Dost's practice"
+      }
+    },
+    {
+      "image": "galerie/sprechzimmer-05.jpg",
       "alt": {
         "de": "Sprechzimmer der Praxis Dr. Dost",
         "en": "Consultation room at Dr. Dost's practice"

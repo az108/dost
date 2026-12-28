@@ -15,9 +15,9 @@ export default function About() {
         <GradientBackdrop />
         <Container>
           <Reveal className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{ui.aboutPage.eyebrow}</p>
+            <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">{ui.aboutPage.eyebrow}</p>
             <h1 className="mt-3 text-5xl font-extrabold md:text-6xl">{ui.aboutPage.title}</h1>
-            <p className="mt-5 text-lg text-body">{ui.aboutPage.intro}</p>
+            <p className="mt-5 text-xl text-body">{ui.aboutPage.intro}</p>
           </Reveal>
         </Container>
       </section>

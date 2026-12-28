@@ -63,7 +63,9 @@ const de = {
     ctaButton: "Termin buchen",
   },
   search: {
-    title: "Fühlen Sie sich unwohl? Sehen Sie sich unsere Behandlungen an.",
+    eyebrow: "Fühlen Sie sich unwohl?",
+    title: "Schauen Sie in unseren großen Krankheitskatalog",
+    text: "{n} Krankheiten verständlich erklärt, jeweils mit Behandlungen aus Schulmedizin, TCM und Ayurveda.",
     placeholder: "Krankheit oder Beschwerde suchen …",
     noResults: "Keine passende Behandlung gefunden.",
     viewAll: "Alle Behandlungen ansehen",
@@ -74,7 +76,7 @@ const de = {
     eyebrow: "Über Dr. Dost",
     title: "Willkommen bei Dr. Dost",
     subtitle: "Ihre Gesundheit. Ihr Arzt. Überall.",
-    body: "Schulmedizin und Naturheilverfahren gehen bei uns Hand in Hand. Im Mittelpunkt steht immer der Mensch mit seinem individuellen Anliegen, persönlich betreut von Dr. med. univ. Dost Mohammad.",
+    body: "Schulmedizin und Naturheilverfahren gehen bei uns Hand in Hand. Im Mittelpunkt steht immer der Mensch mit seinem individuellen Anliegen, persönlich betreut von Dr. med. univ. (Wien) Dost Mohammad.",
     points: ["Praktischer Arzt", "Notfallmedizin", "Akupunktur", "Naturheilverfahren"],
     additionalTitle: "Zusätzliche Behandlungen",
     additional: ["Ayurveda", "TCM"],
@@ -82,7 +84,7 @@ const de = {
     hoursValue: "Nach Vereinbarung",
     book: "Termin buchen",
     founder: "Gründer",
-    more: "Mehr über Dr. Dost Mohammad",
+    more: "Mehr über Dr. Dost",
     clinicLabel: "Praxis",
   },
   why: {
@@ -191,6 +193,7 @@ const de = {
     datenschutz: "Datenschutz",
   },
   gallery: {
+    open: "Zur Galerie",
     eyebrow: "Praxis",
     title: "Galerie",
     intro:
@@ -264,7 +267,9 @@ const en: Ui = {
     ctaButton: "Book appointment",
   },
   search: {
-    title: "Feeling unwell? Check our treatments.",
+    eyebrow: "Feeling unwell?",
+    title: "Browse our extensive catalogue of conditions",
+    text: "{n} conditions clearly explained, each with treatments from conventional medicine, TCM and Ayurveda.",
     placeholder: "Search a condition or symptom …",
     noResults: "No matching treatment found.",
     viewAll: "View all treatments",
@@ -275,7 +280,7 @@ const en: Ui = {
     eyebrow: "About Dr. Dost",
     title: "Welcome to Dr. Dost",
     subtitle: "Your health. Your doctor. Anywhere.",
-    body: "Conventional medicine and natural healing go hand in hand here. The person and their individual concern always comes first, cared for personally by Dr. med. univ. Dost Mohammad.",
+    body: "Conventional medicine and natural healing go hand in hand here. The person and their individual concern always comes first, cared for personally by Dr. med. univ. (Wien) Dost Mohammad.",
     points: ["General Practitioner", "Emergency Medicine", "Acupuncture", "Naturopathic Procedures"],
     additionalTitle: "Additional treatments",
     additional: ["Ayurveda", "TCM"],
@@ -283,7 +288,7 @@ const en: Ui = {
     hoursValue: "By appointment",
     book: "Book appointment",
     founder: "Founder",
-    more: "More about Dr. Dost Mohammad",
+    more: "More about Dr. Dost",
     clinicLabel: "Clinic",
   },
   why: {
@@ -392,6 +397,7 @@ const en: Ui = {
     datenschutz: "Privacy Policy",
   },
   gallery: {
+    open: "View gallery",
     eyebrow: "Practice",
     title: "Gallery",
     intro:
@@ -463,7 +469,9 @@ const es: Ui = {
     ctaButton: "Pedir cita",
   },
   search: {
-    title: "¿Se siente mal? Vea nuestros tratamientos.",
+    eyebrow: "¿Se siente mal?",
+    title: "Consulte nuestro amplio catálogo de enfermedades",
+    text: "{n} enfermedades explicadas con claridad, cada una con tratamientos de la medicina convencional, la MTC y el ayurveda.",
     placeholder: "Buscar una enfermedad o molestia …",
     noResults: "No se encontró ningún tratamiento.",
     viewAll: "Ver todos los tratamientos",
@@ -474,7 +482,7 @@ const es: Ui = {
     eyebrow: "Sobre el Dr. Dost",
     title: "Bienvenido a la consulta del Dr. Dost",
     subtitle: "Su salud. Su médico. En todas partes.",
-    body: "La medicina convencional y la naturopatía van de la mano. La persona y su preocupación individual siempre están en el centro, atendida personalmente por el Dr. med. univ. Dost Mohammad.",
+    body: "La medicina convencional y la naturopatía van de la mano. La persona y su preocupación individual siempre están en el centro, atendida personalmente por el Dr. med. univ. (Wien) Dost Mohammad.",
     points: ["Médico general", "Medicina de urgencias", "Acupuntura", "Procedimientos naturopáticos"],
     additionalTitle: "Tratamientos adicionales",
     additional: ["Ayurveda", "TCM"],
@@ -482,7 +490,7 @@ const es: Ui = {
     hoursValue: "Con cita previa",
     book: "Reservar cita",
     founder: "Fundador",
-    more: "Más sobre el Dr. Dost Mohammad",
+    more: "Más sobre el Dr. Dost",
     clinicLabel: "Consulta",
   },
   why: {
@@ -591,6 +599,7 @@ const es: Ui = {
     datenschutz: "Política de privacidad",
   },
   gallery: {
+    open: "Ver galería",
     eyebrow: "Consulta",
     title: "Galería",
     intro:
@@ -662,7 +671,9 @@ const fr: Ui = {
     ctaButton: "Prendre rendez-vous",
   },
   search: {
-    title: "Vous ne vous sentez pas bien ? Découvrez nos traitements.",
+    eyebrow: "Vous ne vous sentez pas bien ?",
+    title: "Parcourez notre vaste catalogue de maladies",
+    text: "{n} maladies expliquées clairement, chacune avec des traitements issus de la médecine conventionnelle, de la MTC et de l'ayurvéda.",
     placeholder: "Rechercher une maladie ou un symptôme …",
     noResults: "Aucun traitement correspondant trouvé.",
     viewAll: "Voir tous les traitements",
@@ -673,7 +684,7 @@ const fr: Ui = {
     eyebrow: "À propos du Dr Dost",
     title: "Bienvenue chez le Dr Dost",
     subtitle: "Votre santé. Votre médecin. Partout.",
-    body: "La médecine conventionnelle et la naturopathie vont de pair. La personne et sa préoccupation individuelle sont toujours au centre, suivie personnellement par le Dr med. univ. Dost Mohammad.",
+    body: "La médecine conventionnelle et la naturopathie vont de pair. La personne et sa préoccupation individuelle sont toujours au centre, suivie personnellement par le Dr med. univ. (Wien) Dost Mohammad.",
     points: ["Médecin généraliste", "Médecine d'urgence", "Acupuncture", "Méthodes naturopathiques"],
     additionalTitle: "Traitements complémentaires",
     additional: ["Ayurveda", "TCM"],
@@ -681,7 +692,7 @@ const fr: Ui = {
     hoursValue: "Sur rendez-vous",
     book: "Prendre rendez-vous",
     founder: "Fondateur",
-    more: "En savoir plus sur le Dr Dost Mohammad",
+    more: "En savoir plus sur le Dr Dost",
     clinicLabel: "Cabinet",
   },
   why: {
@@ -790,6 +801,7 @@ const fr: Ui = {
     datenschutz: "Politique de confidentialité",
   },
   gallery: {
+    open: "Voir la galerie",
     eyebrow: "Cabinet",
     title: "Galerie",
     intro:
@@ -861,7 +873,9 @@ const it: Ui = {
     ctaButton: "Prenota un appuntamento",
   },
   search: {
-    title: "Non ti senti bene? Dai un'occhiata ai nostri trattamenti.",
+    eyebrow: "Non si sente bene?",
+    title: "Consulti il nostro ampio catalogo di malattie",
+    text: "{n} malattie spiegate in modo chiaro, ognuna con trattamenti di medicina convenzionale, MTC e ayurveda.",
     placeholder: "Cerca una malattia o un disturbo …",
     noResults: "Nessun trattamento corrispondente trovato.",
     viewAll: "Vedi tutti i trattamenti",
@@ -872,7 +886,7 @@ const it: Ui = {
     eyebrow: "Il Dr. Dost",
     title: "Benvenuti dal Dr. Dost",
     subtitle: "La vostra salute. Il vostro medico. Ovunque.",
-    body: "Medicina convenzionale e naturopatia vanno di pari passo. Al centro c'è sempre la persona con la sua esigenza individuale, seguita personalmente dal Dr. med. univ. Dost Mohammad.",
+    body: "Medicina convenzionale e naturopatia vanno di pari passo. Al centro c'è sempre la persona con la sua esigenza individuale, seguita personalmente dal Dr. med. univ. (Wien) Dost Mohammad.",
     points: ["Medico di base", "Medicina d'urgenza", "Agopuntura", "Metodi naturopatici"],
     additionalTitle: "Trattamenti aggiuntivi",
     additional: ["Ayurveda", "TCM"],
@@ -880,7 +894,7 @@ const it: Ui = {
     hoursValue: "Su appuntamento",
     book: "Prenota un appuntamento",
     founder: "Fondatore",
-    more: "Scopri di più sul Dr. Dost Mohammad",
+    more: "Scopri di più sul Dr. Dost",
     clinicLabel: "Studio",
   },
   why: {
@@ -989,6 +1003,7 @@ const it: Ui = {
     datenschutz: "Informativa sulla privacy",
   },
   gallery: {
+    open: "Vai alla galleria",
     eyebrow: "Studio",
     title: "Galleria",
     intro:
@@ -1060,7 +1075,9 @@ const tr: Ui = {
     ctaButton: "Randevu al",
   },
   search: {
-    title: "Kendinizi kötü mü hissediyorsunuz? Tedavilerimize göz atın.",
+    eyebrow: "Kendinizi kötü mü hissediyorsunuz?",
+    title: "Geniş hastalık kataloğumuza göz atın",
+    text: "{n} hastalık anlaşılır şekilde açıklandı; her biri modern tıp, geleneksel Çin tıbbı ve Ayurveda tedavileriyle.",
     placeholder: "Bir hastalık veya şikâyet arayın …",
     noResults: "Uygun tedavi bulunamadı.",
     viewAll: "Tüm tedavileri görün",
@@ -1071,7 +1088,7 @@ const tr: Ui = {
     eyebrow: "Dr. Dost hakkında",
     title: "Dr. Dost'a hoş geldiniz",
     subtitle: "Sağlığınız. Doktorunuz. Her yerde.",
-    body: "Modern tıp ile doğal tedavi bizde el ele gider. Merkezde her zaman, Dr. med. univ. Dost Mohammad tarafından kişisel olarak ilgilenilen, kendi bireysel ihtiyacıyla insan vardır.",
+    body: "Modern tıp ile doğal tedavi bizde el ele gider. Merkezde her zaman, Dr. med. univ. (Wien) Dost Mohammad tarafından kişisel olarak ilgilenilen, kendi bireysel ihtiyacıyla insan vardır.",
     points: ["Pratisyen hekim", "Acil tıp", "Akupunktur", "Doğal tedavi yöntemleri"],
     additionalTitle: "Ek tedaviler",
     additional: ["Ayurveda", "TCM"],
@@ -1079,7 +1096,7 @@ const tr: Ui = {
     hoursValue: "Randevu ile",
     book: "Randevu al",
     founder: "Kurucu",
-    more: "Dr. Dost Mohammad hakkında daha fazla",
+    more: "Dr. Dost hakkında daha fazla",
     clinicLabel: "Muayenehane",
   },
   why: {
@@ -1188,6 +1205,7 @@ const tr: Ui = {
     datenschutz: "Gizlilik politikası",
   },
   gallery: {
+    open: "Galeriye git",
     eyebrow: "Muayenehane",
     title: "Galeri",
     intro:
@@ -1259,7 +1277,9 @@ const ru: Ui = {
     ctaButton: "Записаться на приём",
   },
   search: {
-    title: "Плохо себя чувствуете? Посмотрите наши методы лечения.",
+    eyebrow: "Плохо себя чувствуете?",
+    title: "Загляните в наш большой каталог болезней",
+    text: "Болезней в каталоге: {n}. Для каждой понятно описано лечение методами классической медицины, ТКМ и аюрведы.",
     placeholder: "Поиск болезни или жалобы …",
     noResults: "Подходящее лечение не найдено.",
     viewAll: "Все виды лечения",
@@ -1270,7 +1290,7 @@ const ru: Ui = {
     eyebrow: "О докторе Досте",
     title: "Добро пожаловать к доктору Досту",
     subtitle: "Ваше здоровье. Ваш врач. Везде.",
-    body: "Классическая медицина и натуропатия идут у нас рука об руку. В центре всегда человек с его индивидуальным запросом, под личным наблюдением Dr. med. univ. Дост Мохаммад.",
+    body: "Классическая медицина и натуропатия идут у нас рука об руку. В центре всегда человек с его индивидуальным запросом, под личным наблюдением Dr. med. univ. (Wien) Дост Мохаммад.",
     points: ["Врач общей практики", "Неотложная помощь", "Акупунктура", "Методы натуропатии"],
     additionalTitle: "Дополнительные методы",
     additional: ["Аюрведа", "ТКМ"],
@@ -1278,7 +1298,7 @@ const ru: Ui = {
     hoursValue: "По записи",
     book: "Записаться на приём",
     founder: "Основатель",
-    more: "Подробнее о докторе Досте Мохаммаде",
+    more: "Подробнее о докторе Досте",
     clinicLabel: "Практика",
   },
   why: {
@@ -1387,6 +1407,7 @@ const ru: Ui = {
     datenschutz: "Политика конфиденциальности",
   },
   gallery: {
+    open: "Открыть галерею",
     eyebrow: "Практика",
     title: "Галерея",
     intro:
@@ -1458,7 +1479,9 @@ const ar: Ui = {
     ctaButton: "حجز موعد",
   },
   search: {
-    title: "هل تشعر بتوعّك؟ اطّلع على علاجاتنا.",
+    eyebrow: "هل تشعر بتوعّك؟",
+    title: "تصفّح دليلنا الواسع للأمراض",
+    text: "{n} مرضًا مشروحًا بوضوح، مع علاجات من الطب التقليدي والطب الصيني والأيورفيدا لكل مرض.",
     placeholder: "ابحث عن مرض أو شكوى …",
     noResults: "لم يُعثر على علاج مطابق.",
     viewAll: "عرض جميع العلاجات",
@@ -1477,7 +1500,7 @@ const ar: Ui = {
     hoursValue: "بموعد مسبق",
     book: "حجز موعد",
     founder: "المؤسس",
-    more: "المزيد عن الدكتور دوست محمد",
+    more: "المزيد عن الدكتور دوست",
     clinicLabel: "العيادة",
   },
   why: {
@@ -1586,6 +1609,7 @@ const ar: Ui = {
     datenschutz: "سياسة الخصوصية",
   },
   gallery: {
+    open: "إلى المعرض",
     eyebrow: "العيادة",
     title: "المعرض",
     intro:
