@@ -6,7 +6,7 @@ describe("prompt", () => {
   it("embeds the practice identity and safety rules", () => {
     const s = buildSystem([])
     expect(s).toMatch(/Dost Mohammad/)
-    expect(s).toMatch(/112/)
+    expect(s).toMatch(/local emergency number/)
     expect(s).toMatch(/off-topic/i)
   })
 

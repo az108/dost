@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { useLang, useOverlay, isStaticLang, type Overlay } from "@/lib/i18n"
+import { useLang, useOverlay, isSeededLang, isStaticLang, type Overlay } from "@/lib/i18n"
 import type { Lang } from "@/lib/i18n"
 import { enqueue } from "@/lib/translator"
 
@@ -52,12 +52,12 @@ const de = {
   },
   reviewsPage: {
     title: "Das sagen unsere Patientinnen und Patienten",
-    intro: "Hier finden Sie alle Bewertungen mit fünf Sternen, die Patientinnen und Patienten auf Google und Jameda über Dr. Dost Mohammad geschrieben haben.",
+    intro: "Hier finden Sie Bewertungen mit fünf Sternen, die auf Google und Jameda über Dr. Dost Mohammad geschrieben wurden.",
     count: "{n} Bewertungen mit fünf Sternen",
     all: "Alle",
     google: "Google-Rezension",
     jameda: "Bewertung auf Jameda",
-    note: "Die Bewertungen stammen von Google und Jameda. Gezeigt werden alle Fünf-Sterne-Bewertungen mit Text. Die Namen sind abgekürzt, die Rechtschreibung ist behutsam korrigiert.",
+    note: "Die Bewertungen stammen von Google und Jameda. Gezeigt wird eine Auswahl der Fünf-Sterne-Bewertungen mit Text. Die Namen sind abgekürzt, die Rechtschreibung ist behutsam korrigiert. Andere Bewertungen finden Sie direkt auf den Plattformen.",
     ctaTitle: "Überzeugen Sie sich selbst",
     ctaText: "Vereinbaren Sie einen Termin und lernen Sie unsere Praxis persönlich kennen.",
     ctaButton: "Termin buchen",
@@ -138,7 +138,7 @@ const de = {
   aesthetic: {
     eyebrow: "Ästhetische Medizin",
     title: "Botox, Laser & ästhetische Behandlungen",
-    intro: "Sanfte, natürliche Ergebnisse durch moderne ästhetische Verfahren. Dr. med. univ. Dost Mohammad berät Sie persönlich und führt jede Behandlung selbst durch.",
+    intro: "Sanfte, natürliche Ergebnisse durch moderne ästhetische Verfahren. Dr. med. univ. (Wien) Dost Mohammad berät Sie persönlich und führt jede Behandlung selbst durch.",
     cta: "Beratungstermin vereinbaren",
     learnMore: "Mehr erfahren",
     definition: "Definition",
@@ -170,9 +170,14 @@ const de = {
     open: "Chat öffnen",
     close: "Chat schließen",
     title: "Praxis-Assistent",
-    disclaimer: "Allgemeine Informationen. Im Notfall wählen Sie 112.",
+    disclaimer: "Allgemeine Informationen. Im Notfall wählen Sie den Notruf.",
     aiNotice:
       "Antworten werden von einer KI erstellt und ersetzen keine professionelle ärztliche Behandlung.",
+    consentTitle: "Vor dem Start",
+    consentText:
+      "Ihre Fragen gehen zur Beantwortung an Cloudflare und an die KI Gemini von Google, auch in den USA. Sie können etwas über Ihre Gesundheit verraten. Bitte nennen Sie keine Namen oder Kontaktdaten. Mit dem Start willigen Sie ausdrücklich in diese Verarbeitung ein. Sie können das jederzeit für die Zukunft widerrufen.",
+    consentButton: "Einverstanden, Chat starten",
+    consentLink: "Datenschutz lesen",
     greeting: "Hallo! Fragen Sie mich zu unseren Behandlungen, Beschwerden oder zur Praxis.",
     placeholder: "Ihre Frage …",
     send: "Senden",
@@ -256,12 +261,12 @@ const en: Ui = {
   },
   reviewsPage: {
     title: "What our patients say",
-    intro: "Here you'll find every five-star review that patients have written about Dr. Dost Mohammad on Google and Jameda.",
+    intro: "Here you'll find five-star reviews written about Dr. Dost Mohammad on Google and Jameda.",
     count: "{n} five-star reviews",
     all: "All",
     google: "Google review",
     jameda: "Review on Jameda",
-    note: "Reviews come from Google and Jameda. We show every five-star review with text. Names are shortened, spelling is lightly corrected and the translations are our own.",
+    note: "Reviews come from Google and Jameda. We show a selection of the five-star reviews with text. Names are shortened, spelling is lightly corrected and the translations are our own. You can find all other reviews directly on the platforms.",
     ctaTitle: "See for yourself",
     ctaText: "Book an appointment and get to know our practice in person.",
     ctaButton: "Book appointment",
@@ -342,7 +347,7 @@ const en: Ui = {
   aesthetic: {
     eyebrow: "Aesthetic medicine",
     title: "Botox, laser & aesthetic treatments",
-    intro: "Soft, natural results through modern aesthetic procedures. Dr. med. univ. Dost Mohammad advises you personally and performs every treatment himself.",
+    intro: "Soft, natural results through modern aesthetic procedures. Dr. med. univ. (Wien) Dost Mohammad advises you personally and performs every treatment himself.",
     cta: "Book a consultation",
     learnMore: "Learn more",
     definition: "Definition",
@@ -374,9 +379,14 @@ const en: Ui = {
     open: "Open chat",
     close: "Close chat",
     title: "Practice assistant",
-    disclaimer: "General information. In an emergency, call 112.",
+    disclaimer: "General information. In an emergency, call emergency services.",
     aiNotice:
       "Replies are AI-generated and are not a substitute for professional medical treatment.",
+    consentTitle: "Before you start",
+    consentText:
+      "Your questions are sent to Cloudflare and to Google's Gemini AI to be answered, including in the USA. They may reveal something about your health. Please do not enter names or contact details. By starting, you explicitly consent to this processing. You can withdraw this at any time for the future.",
+    consentButton: "I agree, start chat",
+    consentLink: "Read privacy policy",
     greeting: "Hi! Ask me about our treatments, symptoms or the practice.",
     placeholder: "Your question …",
     send: "Send",
@@ -458,12 +468,12 @@ const es: Ui = {
   },
   reviewsPage: {
     title: "Lo que dicen nuestros pacientes",
-    intro: "Aquí encontrará todas las opiniones de cinco estrellas que los pacientes han escrito sobre el Dr. Dost Mohammad en Google y Jameda.",
+    intro: "Aquí encontrará opiniones de cinco estrellas escritas sobre el Dr. Dost Mohammad en Google y Jameda.",
     count: "{n} opiniones de cinco estrellas",
     all: "Todas",
     google: "Reseña en Google",
     jameda: "Valoración en Jameda",
-    note: "Las opiniones proceden de Google y Jameda. Mostramos todas las opiniones de cinco estrellas con texto. Los nombres están abreviados, la ortografía se ha corregido ligeramente y las traducciones son nuestras.",
+    note: "Las opiniones proceden de Google y Jameda. Mostramos una selección de las opiniones de cinco estrellas con texto. Los nombres están abreviados, la ortografía se ha corregido ligeramente y las traducciones son nuestras. Las demás opiniones pueden consultarse directamente en las plataformas.",
     ctaTitle: "Compruébelo usted mismo",
     ctaText: "Pida una cita y conozca nuestra consulta en persona.",
     ctaButton: "Pedir cita",
@@ -544,7 +554,7 @@ const es: Ui = {
   aesthetic: {
     eyebrow: "Medicina estética",
     title: "Bótox, láser y tratamientos estéticos",
-    intro: "Resultados suaves y naturales con procedimientos estéticos modernos, asesorados y realizados personalmente por el Dr. med. univ. Dost Mohammad.",
+    intro: "Resultados suaves y naturales con procedimientos estéticos modernos, asesorados y realizados personalmente por el Dr. med. univ. (Wien) Dost Mohammad.",
     cta: "Reservar una consulta",
     learnMore: "Saber más",
     definition: "Definición",
@@ -576,9 +586,14 @@ const es: Ui = {
     open: "Abrir chat",
     close: "Cerrar chat",
     title: "Asistente de la consulta",
-    disclaimer: "Información general: en caso de emergencia, llame al 112.",
+    disclaimer: "Información general: en caso de emergencia, llame a los servicios de emergencia.",
     aiNotice:
       "Las respuestas son generadas por IA y no sustituyen un tratamiento médico profesional.",
+    consentTitle: "Antes de empezar",
+    consentText:
+      "Para responderlas, sus preguntas se envían a Cloudflare y a la IA Gemini de Google, también en EE. UU. Pueden revelar algo sobre su salud. No indique nombres ni datos de contacto. Al empezar, usted consiente expresamente este tratamiento. Puede retirarlo en cualquier momento para el futuro.",
+    consentButton: "Acepto, iniciar chat",
+    consentLink: "Leer la política de privacidad",
     greeting: "¡Hola! Pregúnteme sobre nuestros tratamientos, sus molestias o la consulta.",
     placeholder: "Su pregunta …",
     send: "Enviar",
@@ -660,12 +675,12 @@ const fr: Ui = {
   },
   reviewsPage: {
     title: "Ce que disent nos patients",
-    intro: "Retrouvez ici tous les avis cinq étoiles que les patients ont rédigés sur le Dr Dost Mohammad sur Google et Jameda.",
+    intro: "Retrouvez ici des avis cinq étoiles rédigés sur le Dr Dost Mohammad sur Google et Jameda.",
     count: "{n} avis cinq étoiles",
     all: "Tous",
     google: "Avis Google",
     jameda: "Avis sur Jameda",
-    note: "Les avis proviennent de Google et Jameda. Nous affichons tous les avis cinq étoiles avec texte. Les noms sont abrégés, l'orthographe est légèrement corrigée et les traductions sont les nôtres.",
+    note: "Les avis proviennent de Google et Jameda. Nous affichons une sélection des avis cinq étoiles avec texte. Les noms sont abrégés, l'orthographe est légèrement corrigée et les traductions sont les nôtres. Les autres avis sont consultables directement sur ces plateformes.",
     ctaTitle: "Jugez par vous-même",
     ctaText: "Prenez rendez-vous et découvrez notre cabinet en personne.",
     ctaButton: "Prendre rendez-vous",
@@ -778,9 +793,14 @@ const fr: Ui = {
     open: "Ouvrir le chat",
     close: "Fermer le chat",
     title: "Assistant du cabinet",
-    disclaimer: "Informations générales : en cas d'urgence, appelez le 112.",
+    disclaimer: "Informations générales : en cas d'urgence, appelez les services d'urgence.",
     aiNotice:
       "Les réponses sont générées par IA et ne remplacent pas un traitement médical professionnel.",
+    consentTitle: "Avant de commencer",
+    consentText:
+      "Pour y répondre, vos questions sont transmises à Cloudflare et à l'IA Gemini de Google, y compris aux États-Unis. Elles peuvent révéler des informations sur votre santé. N'indiquez ni noms ni coordonnées. En démarrant, vous consentez expressément à ce traitement. Vous pouvez retirer ce consentement à tout moment pour l'avenir.",
+    consentButton: "J'accepte, démarrer le chat",
+    consentLink: "Lire la politique de confidentialité",
     greeting: "Bonjour ! Posez-moi vos questions sur nos traitements, vos troubles ou le cabinet.",
     placeholder: "Votre question …",
     send: "Envoyer",
@@ -862,12 +882,12 @@ const it: Ui = {
   },
   reviewsPage: {
     title: "Cosa dicono i nostri pazienti",
-    intro: "Qui trova tutte le recensioni a cinque stelle che i pazienti hanno scritto sul Dr. Dost Mohammad su Google e Jameda.",
+    intro: "Qui trova recensioni a cinque stelle scritte sul Dr. Dost Mohammad su Google e Jameda.",
     count: "{n} recensioni a cinque stelle",
     all: "Tutte",
     google: "Recensione Google",
     jameda: "Recensione su Jameda",
-    note: "Le recensioni provengono da Google e Jameda. Mostriamo tutte le recensioni a cinque stelle con testo. I nomi sono abbreviati, l'ortografia è leggermente corretta e le traduzioni sono nostre.",
+    note: "Le recensioni provengono da Google e Jameda. Mostriamo una selezione delle recensioni a cinque stelle con testo. I nomi sono abbreviati, l'ortografia è leggermente corretta e le traduzioni sono nostre. Le altre recensioni si trovano direttamente sulle piattaforme.",
     ctaTitle: "Venga a conoscerci",
     ctaText: "Prenoti un appuntamento e conosca di persona il nostro studio.",
     ctaButton: "Prenota un appuntamento",
@@ -948,7 +968,7 @@ const it: Ui = {
   aesthetic: {
     eyebrow: "Medicina estetica",
     title: "Botox, laser e trattamenti estetici",
-    intro: "Risultati delicati e naturali grazie a moderne procedure estetiche, consigliate ed eseguite personalmente dal Dr. med. univ. Dost Mohammad.",
+    intro: "Risultati delicati e naturali grazie a moderne procedure estetiche, consigliate ed eseguite personalmente dal Dr. med. univ. (Wien) Dost Mohammad.",
     cta: "Prenota una consulenza",
     learnMore: "Scopri di più",
     definition: "Definizione",
@@ -980,9 +1000,14 @@ const it: Ui = {
     open: "Apri la chat",
     close: "Chiudi la chat",
     title: "Assistente dello studio",
-    disclaimer: "Informazioni generali: in caso di emergenza chiama il 112.",
+    disclaimer: "Informazioni generali: in caso di emergenza chiama i servizi di emergenza.",
     aiNotice:
       "Le risposte sono generate dall'IA e non sostituiscono un trattamento medico professionale.",
+    consentTitle: "Prima di iniziare",
+    consentText:
+      "Per rispondere, le Sue domande vengono inviate a Cloudflare e all'IA Gemini di Google, anche negli USA. Possono rivelare qualcosa sulla Sua salute. Non indichi nomi o recapiti. Avviando la chat, acconsente espressamente a questo trattamento. Può revocare il consenso in qualsiasi momento per il futuro.",
+    consentButton: "Accetto, avvia la chat",
+    consentLink: "Leggi l'informativa sulla privacy",
     greeting: "Ciao! Chiedimi dei nostri trattamenti, dei tuoi disturbi o dello studio.",
     placeholder: "La tua domanda …",
     send: "Invia",
@@ -1064,12 +1089,12 @@ const tr: Ui = {
   },
   reviewsPage: {
     title: "Hastalarımız ne diyor",
-    intro: "Burada hastaların Google ve Jameda'da Dr. Dost Mohammad hakkında yazdığı tüm beş yıldızlı yorumları bulabilirsiniz.",
+    intro: "Burada Google ve Jameda'da Dr. Dost Mohammad hakkında yazılmış beş yıldızlı yorumları bulabilirsiniz.",
     count: "{n} beş yıldızlı yorum",
     all: "Tümü",
     google: "Google yorumu",
     jameda: "Jameda değerlendirmesi",
-    note: "Yorumlar Google ve Jameda'dan alınmıştır. Metin içeren tüm beş yıldızlı yorumları gösteriyoruz. İsimler kısaltılmış, yazım hafifçe düzeltilmiştir.",
+    note: "Yorumlar Google ve Jameda'dan alınmıştır. Metin içeren beş yıldızlı yorumlardan bir seçki gösteriyoruz. İsimler kısaltılmış, yazım hafifçe düzeltilmiştir. Diğer yorumları doğrudan platformlarda bulabilirsiniz.",
     ctaTitle: "Kendiniz görün",
     ctaText: "Randevu alın ve muayenehanemizi yakından tanıyın.",
     ctaButton: "Randevu al",
@@ -1150,7 +1175,7 @@ const tr: Ui = {
   aesthetic: {
     eyebrow: "Estetik tıp",
     title: "Botoks, lazer ve estetik tedaviler",
-    intro: "Modern estetik yöntemlerle yumuşak, doğal sonuçlar; danışmanlığı ve uygulaması bizzat Dr. med. univ. Dost Mohammad tarafından.",
+    intro: "Modern estetik yöntemlerle yumuşak, doğal sonuçlar; danışmanlığı ve uygulaması bizzat Dr. med. univ. (Wien) Dost Mohammad tarafından.",
     cta: "Danışma randevusu alın",
     learnMore: "Daha fazla bilgi",
     definition: "Tanım",
@@ -1182,9 +1207,14 @@ const tr: Ui = {
     open: "Sohbeti aç",
     close: "Sohbeti kapat",
     title: "Muayenehane asistanı",
-    disclaimer: "Genel bilgi: acil durumda 112'yi arayın.",
+    disclaimer: "Genel bilgi: acil durumda acil servisi arayın.",
     aiNotice:
       "Yanıtlar yapay zekâ tarafından üretilir ve profesyonel tıbbi tedavinin yerini tutmaz.",
+    consentTitle: "Başlamadan önce",
+    consentText:
+      "Sorularınız yanıtlanmak üzere Cloudflare'e ve Google'ın yapay zekâsı Gemini'ye, ABD dahil, iletilir. Sağlığınız hakkında bilgi verebilirler. Lütfen isim veya iletişim bilgisi yazmayın. Başlatarak bu işlemeye açıkça rıza gösterirsiniz. Rızanızı ileriye dönük olarak dilediğiniz zaman geri alabilirsiniz.",
+    consentButton: "Kabul ediyorum, sohbeti başlat",
+    consentLink: "Gizlilik bilgilerini oku",
     greeting: "Merhaba! Tedavilerimiz, şikâyetleriniz veya muayenehane hakkında bana sorabilirsiniz.",
     placeholder: "Sorunuz …",
     send: "Gönder",
@@ -1266,12 +1296,12 @@ const ru: Ui = {
   },
   reviewsPage: {
     title: "Что говорят наши пациенты",
-    intro: "Здесь собраны все пятизвёздочные отзывы, которые пациенты оставили о докторе Дост Мохаммаде в Google и Jameda.",
+    intro: "Здесь собраны пятизвёздочные отзывы о докторе Дост Мохаммаде из Google и Jameda.",
     count: "Пятизвёздочных отзывов: {n}",
     all: "Все",
     google: "Отзыв в Google",
     jameda: "Отзыв на Jameda",
-    note: "Отзывы взяты из Google и Jameda. Мы показываем все пятизвёздочные отзывы с текстом. Имена сокращены, орфография слегка исправлена.",
+    note: "Отзывы взяты из Google и Jameda. Мы показываем подборку пятизвёздочных отзывов с текстом. Имена сокращены, орфография слегка исправлена. Остальные отзывы можно найти непосредственно на платформах.",
     ctaTitle: "Убедитесь сами",
     ctaText: "Запишитесь на приём и познакомьтесь с нашей практикой лично.",
     ctaButton: "Записаться на приём",
@@ -1352,7 +1382,7 @@ const ru: Ui = {
   aesthetic: {
     eyebrow: "Эстетическая медицина",
     title: "Ботокс, лазер и эстетические процедуры",
-    intro: "Мягкие, естественные результаты благодаря современным эстетическим методам. Консультирует и проводит лично Dr. med. univ. Дост Мохаммад.",
+    intro: "Мягкие, естественные результаты благодаря современным эстетическим методам. Консультирует и проводит лично Dr. med. univ. (Wien) Дост Мохаммад.",
     cta: "Записаться на консультацию",
     learnMore: "Подробнее",
     definition: "Определение",
@@ -1384,9 +1414,14 @@ const ru: Ui = {
     open: "Открыть чат",
     close: "Закрыть чат",
     title: "Ассистент практики",
-    disclaimer: "Общая информация. В экстренном случае звоните 112.",
+    disclaimer: "Общая информация. В экстренном случае звоните в службу экстренной помощи.",
     aiNotice:
       "Ответы генерируются ИИ и не заменяют профессиональное медицинское лечение.",
+    consentTitle: "Перед началом",
+    consentText:
+      "Для ответа ваши вопросы передаются в Cloudflare и ИИ Gemini компании Google, в том числе в США. Они могут раскрывать сведения о вашем здоровье. Не указывайте имена и контактные данные. Начиная чат, вы прямо соглашаетесь на такую обработку. Согласие можно в любое время отозвать на будущее.",
+    consentButton: "Согласен, начать чат",
+    consentLink: "Политика конфиденциальности",
     greeting: "Здравствуйте! Спросите меня о наших методах лечения, жалобах или о практике.",
     placeholder: "Ваш вопрос …",
     send: "Отправить",
@@ -1468,12 +1503,12 @@ const ar: Ui = {
   },
   reviewsPage: {
     title: "ماذا يقول مرضانا",
-    intro: "تجد هنا جميع تقييمات الخمس نجوم التي كتبها المرضى عن الدكتور دوست محمد على Google وJameda.",
+    intro: "تجد هنا تقييمات بخمس نجوم كُتبت عن الدكتور دوست محمد على Google وJameda.",
     count: "{n} تقييمًا بخمس نجوم",
     all: "الكل",
     google: "تقييم على Google",
     jameda: "تقييم على Jameda",
-    note: "التقييمات مأخوذة من Google وJameda. نعرض جميع تقييمات الخمس نجوم المكتوبة، مع اختصار الأسماء وتصحيح الإملاء بشكل طفيف.",
+    note: "التقييمات مأخوذة من Google وJameda. نعرض مجموعة مختارة من تقييمات الخمس نجوم المكتوبة، مع اختصار الأسماء وتصحيح الإملاء بشكل طفيف. يمكنك الاطلاع على بقية التقييمات مباشرة على المنصتين.",
     ctaTitle: "تأكد بنفسك",
     ctaText: "احجز موعدًا وتعرّف على عيادتنا عن قرب.",
     ctaButton: "حجز موعد",
@@ -1586,9 +1621,14 @@ const ar: Ui = {
     open: "فتح المحادثة",
     close: "إغلاق المحادثة",
     title: "مساعد العيادة",
-    disclaimer: "معلومات عامة، في الحالات الطارئة اتصل بـ 112.",
+    disclaimer: "معلومات عامة، في الحالات الطارئة اتصل بخدمات الطوارئ.",
     aiNotice:
       "تُولَّد الإجابات بالذكاء الاصطناعي ولا تُغني عن علاج طبي مهني.",
+    consentTitle: "قبل البدء",
+    consentText:
+      "تُرسل أسئلتك للإجابة عنها إلى Cloudflare وإلى الذكاء الاصطناعي Gemini من Google، بما في ذلك إلى الولايات المتحدة. وقد تكشف شيئًا عن صحتك. يُرجى عدم ذكر أسماء أو بيانات اتصال. ببدء المحادثة فإنك توافق صراحةً على هذه المعالجة. ويمكنك سحب موافقتك في أي وقت بأثر مستقبلي.",
+    consentButton: "أوافق، ابدأ المحادثة",
+    consentLink: "قراءة سياسة الخصوصية",
     greeting: "مرحبًا! اسألني عن علاجاتنا أو شكواك أو العيادة.",
     placeholder: "سؤالك …",
     send: "إرسال",
@@ -1657,7 +1697,7 @@ export function useUi(): Ui {
   const { lang } = useLang()
   const overlay = useOverlay()
   return useMemo<Ui>(() => {
-    if (isStaticLang(lang)) return strings[lang]
+    if (isStaticLang(lang) || isSeededLang(lang)) return strings[lang]
     // Long-tail language: translate the German chrome on the visitor's device.
     return localizeUi(de, overlay)
   }, [lang, overlay])

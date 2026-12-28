@@ -15,10 +15,13 @@ async function setup() {
   vi.resetModules()
   const { ChatWidget } = await import("./ChatWidget")
   const { LanguageProvider } = await import("@/lib/i18n")
+  const { MemoryRouter } = await import("react-router-dom")
   return render(
-    <LanguageProvider>
-      <ChatWidget />
-    </LanguageProvider>,
+    <MemoryRouter>
+      <LanguageProvider>
+        <ChatWidget />
+      </LanguageProvider>
+    </MemoryRouter>,
   )
 }
 

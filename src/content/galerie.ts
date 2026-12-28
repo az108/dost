@@ -17,8 +17,8 @@ function altFor(path: string): Loc {
   const name = path.split("/").pop() ?? ""
   if (name.startsWith("arzt-am-schreibtisch"))
     return {
-      de: "Dr. med. univ. Dost Mohammad an seinem Schreibtisch",
-      en: "Dr. med. univ. Dost Mohammad at his desk",
+      de: "Dr. med. univ. (Wien) Dost Mohammad an seinem Schreibtisch",
+      en: "Dr. med. univ. (Wien) Dost Mohammad at his desk",
     }
   if (name.startsWith("behandlungsraum"))
     return {

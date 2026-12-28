@@ -4,6 +4,23 @@ import { useUi } from "@/content/ui"
 import { useSeo } from "@/lib/useSeo"
 import { legal } from "@/content/legal"
 
+/** Turns web and e-mail addresses inside a paragraph into links. */
+function withLinks(text: string) {
+  return text.split(/(https:\/\/[^\s,]*[^\s,.]|[\w.-]+@[\w-]+\.\w+)/).map((part, i) =>
+    i % 2 === 0 ? (
+      part
+    ) : (
+      <a
+        key={i}
+        href={part.startsWith("https://") ? part : `mailto:${part}`}
+        className="break-words text-brand-ink underline underline-offset-2"
+      >
+        {part.replace(/^https:\/\/(www\.)?/, "")}
+      </a>
+    ),
+  )
+}
+
 export default function Legal({ which }: { which: "impressum" | "datenschutz" }) {
   const { lang } = useLang()
   const tx = useTx()
@@ -28,7 +45,7 @@ export default function Legal({ which }: { which: "impressum" | "datenschutz" })
             )}
             {block.body.map((p, j) => (
               <p key={j} className="mt-3 whitespace-pre-line text-body">
-                {localize(p)}
+                {withLinks(localize(p))}
               </p>
             ))}
           </section>

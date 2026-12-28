@@ -33,7 +33,7 @@ export function Navbar() {
             {praxis.brand}
           </Link>
 
-          <div className="hidden items-center gap-8 text-base font-semibold text-ink xl:flex">
+          <div className="hidden items-center gap-6 whitespace-nowrap 2xl:gap-8 text-base font-semibold text-ink xl:flex">
             {links.map((l) => (
               <Link
                 key={l.to}

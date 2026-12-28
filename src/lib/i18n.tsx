@@ -31,11 +31,17 @@ export const ALL_LANGS = ["de", "en", "es", "fr", "it", "tr", "ru", "ar"] as con
 export type Lang = (typeof ALL_LANGS)[number]
 
 /**
- * The reviewed languages — German plus the four with hand-checked/offline
- * overlays shipped as `public/i18n/<lang>.json`. Every other language a visitor
- * can pick (see `AUTO_LANGS`) is translated on their own device at runtime.
+ * The reviewed languages: German plus English, whose overlay ships as
+ * `public/i18n/en.json`. Every other language a visitor can pick (see
+ * `AUTO_LANGS`) is translated automatically at runtime.
  */
-export const LANGS = ["de", "en", "es", "fr", "it"] as const satisfies readonly Lang[]
+export const LANGS = ["de", "en"] as const satisfies readonly Lang[]
+
+/**
+ * Automatic languages that start from an existing `public/i18n/<lang>.json`
+ * and a hand-written `Ui`, so only text added since is translated at runtime.
+ */
+export const SEEDED_LANGS = ["es", "fr", "it"] as const satisfies readonly Lang[]
 
 /** Languages written right-to-left (drives <html dir>). */
 export const RTL_LANGS = new Set<Lang>(["ar"])
@@ -43,6 +49,9 @@ export const RTL_LANGS = new Set<Lang>(["ar"])
 /** An active language is any reviewed `Lang` code or any `AUTO_LANGS` code. */
 export function isStaticLang(code: string): code is Lang {
   return (LANGS as readonly string[]).includes(code)
+}
+export function isSeededLang(code: string): code is (typeof SEEDED_LANGS)[number] {
+  return (SEEDED_LANGS as readonly string[]).includes(code)
 }
 export function isAutoLang(code: string): boolean {
   return autoLangByCode.has(code)
@@ -83,7 +92,7 @@ async function loadOverlay(lang: string, base: string): Promise<Overlay> {
   // No network (SSR / jsdom tests) → behave as an empty overlay (German text).
   if (typeof fetch !== "function") return {}
   try {
-    const res = await fetch(`${base}i18n/${lang}.json`, { cache: "force-cache" })
+    const res = await fetch(`${base}i18n/${lang}.json`)
     if (!res.ok) return {}
     const data = (await res.json()) as Overlay
     overlayCache.set(lang, data)
@@ -174,10 +183,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // On-device available: kick off the model download now, while the
       // selection still counts as a user activation.
       if (avail === "available") warmUp(lang)
+      const seed = isSeededLang(lang) ? await loadOverlay(lang, import.meta.env.BASE_URL ?? "/") : {}
       const cached = await getCachedMap(lang)
       if (cancelled) return
       // Merge cache under anything the worker has already produced this session.
-      setOverlay((prev) => ({ ...cached, ...(prev ?? {}) }))
+      setOverlay((prev) => ({ ...seed, ...cached, ...(prev ?? {}) }))
       setAutoStatus("ready")
     })()
     return () => {
@@ -189,14 +199,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // we drain that queue, translate the ones we don't have yet on-device, and
   // merge the results in (persisting them so a return visit is instant).
   useEffect(() => {
-    return onEnqueue(() => {
+    return onEnqueue(async () => {
       const target = langRef.current
       if (!isAutoLang(target)) {
         clearQueue()
         return
       }
-      const have = overlayRef.current ?? {}
-      const missing = drainQueue().filter((s) => !(s in have))
+      const queued = drainQueue()
+      // Wait for the shipped file first, or its strings would be paid for again.
+      const seed = isSeededLang(target)
+        ? await loadOverlay(target, import.meta.env.BASE_URL ?? "/")
+        : {}
+      if (langRef.current !== target) return
+      const have = { ...seed, ...(overlayRef.current ?? {}) }
+      const missing = queued.filter((s) => !(s in have))
       if (missing.length === 0) return
       void translateStrings(target, missing).then((map) => {
         if (langRef.current !== target || Object.keys(map).length === 0) return

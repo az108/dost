@@ -104,8 +104,7 @@ export function Hero() {
               </span>
             </Link>
             {/* Real 5-star patient reviews. From xl they float off the photo's
-                upper-left and lower-right corners, mostly in the free space
-                above and below it. Narrower screens show only the second, centred
+                two lower corners; above it the fixed header would cut them off. Narrower screens show only the second, centred
                 under the photo. The section's overflow-x-clip stops any
                 sideways scroll without clipping the search dropdown. */}
             {ui.hero.reviews.map((r, i) => (
@@ -114,7 +113,7 @@ export function Hero() {
                 className={cn(
                   "absolute w-56 rounded-2xl bg-white/95 p-4 shadow-xl backdrop-blur",
                   i === 0
-                    ? "hidden xl:-top-28 xl:-left-8 xl:block"
+                    ? "hidden xl:-bottom-20 xl:-left-8 xl:block"
                     : "-bottom-28 left-1/2 -translate-x-1/2 xl:-right-6 xl:-bottom-28 xl:left-auto xl:translate-x-0",
                 )}
                 animate={reduce ? undefined : { y: [0, -8, 0] }}

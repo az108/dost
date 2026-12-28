@@ -29,7 +29,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { LANGS, type Lang } from "../src/lib/i18n"
+import { LANGS, SEEDED_LANGS, type Lang } from "../src/lib/i18n"
 import { treatmentAreas } from "../src/content/treatments"
 import { aestheticTreatments } from "../src/content/aesthetik"
 import { arzt } from "../src/content/arzt"
@@ -131,7 +131,7 @@ function neededFor(lang: Lang): string[] {
 }
 
 /* ── 2. Figure out which languages to process ────────────────────────────── */
-const allTargets = LANGS.filter((l) => l !== "de")
+const allTargets: Lang[] = [...LANGS.filter((l) => l !== "de"), ...SEEDED_LANGS]
 const requested = process.env.TRANSLATE_LANGS?.split(",")
   .map((s) => s.trim())
   .filter(Boolean) as Lang[] | undefined

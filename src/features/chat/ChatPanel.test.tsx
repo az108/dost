@@ -1,6 +1,7 @@
 // src/features/chat/ChatPanel.test.tsx
 import { describe, expect, it, vi, beforeEach } from "vitest"
 import { render, screen, fireEvent } from "@testing-library/react"
+import { MemoryRouter } from "react-router-dom"
 import { LanguageProvider } from "@/lib/i18n"
 import { ChatPanel } from "./ChatPanel"
 import type { ChatMessage, ChatStatus } from "./types"
@@ -19,13 +20,17 @@ vi.mock("./useChat", () => ({
   useChat: () => ({ ...mockState, send: sendMock }),
 }))
 
-function setup() {
+function setup(agree = true) {
   const onClose = vi.fn()
   const utils = render(
-    <LanguageProvider>
-      <ChatPanel onClose={onClose} />
-    </LanguageProvider>,
+    <MemoryRouter>
+      <LanguageProvider>
+        <ChatPanel onClose={onClose} />
+      </LanguageProvider>
+    </MemoryRouter>,
   )
+  const start = screen.queryByRole("button", { name: /chat starten/i })
+  if (agree && start) fireEvent.click(start)
   return { onClose, ...utils }
 }
 
@@ -33,6 +38,21 @@ describe("ChatPanel", () => {
   beforeEach(() => {
     mockState = { messages: [], status: "idle", error: null }
     sendMock.mockReset()
+  })
+
+  // Must stay first: the consent is kept for the rest of the page visit.
+  it("asks for consent before anything can be typed or sent", () => {
+    const { unmount } = setup(false)
+    expect(screen.queryByRole("textbox")).toBeNull()
+    expect(screen.getByRole("link", { name: /datenschutz/i })).toHaveAttribute("href", "/datenschutz")
+
+    fireEvent.click(screen.getByRole("button", { name: /chat starten/i }))
+    expect(screen.getByRole("textbox")).toHaveFocus()
+    expect(sendMock).not.toHaveBeenCalled()
+
+    unmount()
+    setup(false)
+    expect(screen.getByRole("textbox")).toBeInTheDocument()
   })
 
   it("is an aria-modal dialog with an AI-generated notice near the disclaimer", () => {

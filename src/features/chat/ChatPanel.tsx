@@ -1,19 +1,25 @@
 // src/features/chat/ChatPanel.tsx
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { motion, useReducedMotion } from "motion/react"
+import { Link } from "react-router-dom"
 import { Send } from "lucide-react"
 import { useUi } from "@/content/ui"
 import { useChat } from "./useChat"
+
+// Agreed in this page visit. Kept in memory only, so nothing is stored in the
+// browser and the question comes again on the next visit.
+let agreed = false
 
 export function ChatPanel({ onClose }: { onClose: () => void }) {
   const ui = useUi()
   const reduce = useReducedMotion()
   const { messages, status, error, send } = useChat()
   const [input, setInput] = useState("")
+  const [consent, setConsent] = useState(agreed)
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const sendButtonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
 
   const sending = status === "thinking" || status === "streaming"
 
@@ -21,15 +27,19 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
     listRef.current?.scrollTo(0, listRef.current.scrollHeight)
   }, [messages])
 
-  // Autofocus the message input as soon as the panel mounts (it only ever
-  // mounts while open — ChatWidget renders the launcher otherwise).
+  // Focus the message input once the chat can be used, and the panel itself
+  // while the consent text is still to be read.
   useEffect(() => {
-    inputRef.current?.focus()
-  }, [])
+    ;(consent ? inputRef : closeButtonRef).current?.focus()
+  }, [consent])
+
+  function start() {
+    agreed = true
+    setConsent(true)
+  }
 
   // Escape-to-close plus a basic focus trap cycling Tab/Shift+Tab between
-  // the close button, the input and the send button — the dialog's only
-  // focusable controls. Mirrors the Escape handling in Galerie.tsx's
+  // everything focusable in the dialog. Mirrors the Escape handling in Galerie.tsx's
   // role="dialog", extended with a trap since this dialog holds interactive
   // form controls rather than just overlay buttons.
   useEffect(() => {
@@ -39,9 +49,9 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         return
       }
       if (e.key !== "Tab") return
-      const focusables = [closeButtonRef.current, inputRef.current, sendButtonRef.current].filter(
-        (el): el is HTMLButtonElement | HTMLInputElement => el !== null,
-      )
+      const focusables = [
+        ...(panelRef.current?.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input:not(:disabled)") ?? []),
+      ]
       if (focusables.length === 0) return
       const first = focusables[0]
       const last = focusables[focusables.length - 1]
@@ -69,6 +79,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
 
   return (
     <motion.div
+      ref={panelRef}
       role="dialog"
       aria-modal="true"
       aria-label={ui.chat.title}
@@ -95,53 +106,75 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         </button>
       </header>
 
-      <div
-        ref={listRef}
-        aria-live="polite"
-        aria-atomic="false"
-        className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
-      >
-        {messages.length === 0 && <p className="text-sm text-neutral-500">{ui.chat.greeting}</p>}
-        {messages.map((m, i) => (
-          <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
-            <span
-              className={
-                m.role === "user"
-                  ? "inline-block rounded-2xl bg-brand px-3 py-2 text-sm text-white"
-                  : "inline-block whitespace-pre-wrap rounded-2xl bg-neutral-100 px-3 py-2 text-sm text-ink"
-              }
-            >
-              {m.content || (status === "thinking" ? "…" : "")}
-            </span>
+      {consent ? (
+        <>
+          <div
+            ref={listRef}
+            aria-live="polite"
+            aria-atomic="false"
+            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+          >
+            {messages.length === 0 && <p className="text-sm text-neutral-500">{ui.chat.greeting}</p>}
+            {messages.map((m, i) => (
+              <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
+                <span
+                  className={
+                    m.role === "user"
+                      ? "inline-block rounded-2xl bg-brand px-3 py-2 text-sm text-white"
+                      : "inline-block whitespace-pre-wrap rounded-2xl bg-neutral-100 px-3 py-2 text-sm text-ink"
+                  }
+                >
+                  {m.content || (status === "thinking" ? "…" : "")}
+                </span>
+              </div>
+            ))}
+            {error && (
+              <p className="text-sm text-red-600">
+                {error === "rate_limited" ? ui.chat.rateLimited : ui.chat.error}
+              </p>
+            )}
           </div>
-        ))}
-        {error && (
-          <p className="text-sm text-red-600">
-            {error === "rate_limited" ? ui.chat.rateLimited : ui.chat.error}
-          </p>
-        )}
-      </div>
 
-      <form onSubmit={submit} className="flex items-center gap-2 border-t border-neutral-100 p-3">
-        <input
-          ref={inputRef}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder={ui.chat.placeholder}
-          aria-label={ui.chat.placeholder}
-          disabled={sending}
-          className="flex-1 rounded-full border border-neutral-200 px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
-        />
-        <button
-          ref={sendButtonRef}
-          type="submit"
-          aria-label={ui.chat.send}
-          disabled={sending}
-          className="flex size-9 items-center justify-center rounded-full bg-brand text-white disabled:opacity-50"
-        >
-          <Send className="size-4" />
-        </button>
-      </form>
+          <form onSubmit={submit} className="flex items-center gap-2 border-t border-neutral-100 p-3">
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={ui.chat.placeholder}
+              aria-label={ui.chat.placeholder}
+              disabled={sending}
+              className="flex-1 rounded-full border border-neutral-200 px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
+            />
+            <button
+              type="submit"
+              aria-label={ui.chat.send}
+              disabled={sending}
+              className="flex size-9 items-center justify-center rounded-full bg-brand text-white disabled:opacity-50"
+            >
+              <Send className="size-4" />
+            </button>
+          </form>
+        </>
+      ) : (
+        <div className="flex-1 overflow-y-auto px-4 py-5">
+          <p className="font-semibold text-ink">{ui.chat.consentTitle}</p>
+          <p className="mt-2 text-base text-body">{ui.chat.consentText}</p>
+          <button
+            type="button"
+            onClick={start}
+            className="mt-5 min-h-11 w-full cursor-pointer rounded-full bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+          >
+            {ui.chat.consentButton}
+          </button>
+          <Link
+            to="/datenschutz"
+            onClick={onClose}
+            className="mt-4 block text-center text-base text-brand-ink underline underline-offset-2"
+          >
+            {ui.chat.consentLink}
+          </Link>
+        </div>
+      )}
     </motion.div>
   )
 }

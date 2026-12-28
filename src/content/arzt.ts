@@ -13,12 +13,12 @@ export const arzt: {
   },
   intro: {
     de: [
-      "Hand in Hand für Ihre Gesundheit ist die Devise unseres Arztes in Magersdorf. Durch die verschiedensten Spezialisierungen in jeweiligen Fachbereichen kann er Ihnen medizinische Versorgung auf höchstem Niveau anbieten.",
-      "Durch die langjährigen und vielfältigen Erfahrungen, die unser Arzt vorweisen kann, sind Sie in unserer Praxis in Magersdorf in besten interdisziplinären Händen.",
+      "Hand in Hand für Ihre Gesundheit ist die Devise unseres Arztes in Magersdorf. Durch Weiterbildungen in verschiedenen Fachbereichen kann er Schulmedizin und Naturheilverfahren miteinander verbinden.",
+      "Durch die langjährigen und vielfältigen Erfahrungen, die unser Arzt vorweisen kann, werden Sie in unserer Praxis in Magersdorf fachübergreifend betreut.",
     ],
     en: [
-      "Hand in hand for your health is the guiding principle of our doctor in Magersdorf. Through a wide range of specialisations in their respective fields, he offers you medical care at the highest level.",
-      "Thanks to the many years of varied experience our doctor brings, you are in the best interdisciplinary hands at our practice in Magersdorf.",
+      "Hand in hand for your health is the guiding principle of our doctor in Magersdorf. Thanks to further training in several fields, he can combine conventional medicine with naturopathy.",
+      "Thanks to the many years of varied experience our doctor brings, our practice in Magersdorf can care for you across different fields.",
     ],
   },
   bio: {

@@ -13,7 +13,7 @@ export default function Galerie() {
   useSeo({
     title: ui.gallery.title,
     description:
-      "Einblicke in die Praxis von Dr. med. univ. Dost Mohammad in Landshut mit Sprechzimmer, Behandlungsräumen und moderner medizinischer Ausstattung.",
+      "Einblicke in die Praxis von Dr. med. univ. (Wien) Dost Mohammad in Landshut mit Sprechzimmer, Behandlungsräumen und moderner medizinischer Ausstattung.",
     keywords: ["Praxis Galerie", "Praxisräume Landshut"],
   })
 

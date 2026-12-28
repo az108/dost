@@ -22,6 +22,7 @@ export interface AestheticTreatment {
   faq: AestheticFaq[]
 }
 
+// No before/after pictures here: forbidden for injections (§ 11 HWG, BGH I ZR 170/24).
 export const aestheticTreatments: AestheticTreatment[] = [
   {
     slug: "botox",
@@ -31,7 +32,6 @@ export const aestheticTreatments: AestheticTreatment[] = [
       en: "Gentle smoothing of expression lines with precisely dosed botulinum toxin for a fresh, natural look.",
     },
     definition: [
-      { t: "img", src: "aesthetik/botox/definition.jpg", alt: { de: "Botox-Behandlung vorher und nachher", en: "Botox treatment before and after" } },
       { t: "p", text: {
         de: "Botox ist der gebräuchliche Name für Botulinumtoxin, einen gereinigten Eiweißstoff, der die Signalübertragung zwischen Nerv und Muskel vorübergehend abschwächt. In sehr geringen, genau dosierten Mengen in bestimmte Mimikmuskeln gespritzt, entspannt es diese gezielt, sodass sich die darüberliegende Haut glättet.",
         en: "Botox is the common name for botulinum toxin, a purified protein that temporarily reduces signal transmission between nerve and muscle. Injected in very small, precisely dosed amounts into specific facial muscles, it relaxes them selectively so that the skin above smooths out." } },
@@ -85,7 +85,6 @@ export const aestheticTreatments: AestheticTreatment[] = [
       en: "Modern laser procedures for a refined, even and fresh complexion.",
     },
     definition: [
-      { t: "img", src: "aesthetik/laser-therapie/definition.jpg", alt: { de: "Laserbehandlung der Haut", en: "Laser skin treatment" } },
       { t: "p", text: {
         de: "Bei der Laserbehandlung wird gebündeltes Licht einer bestimmten Wellenlänge gezielt auf die Haut gerichtet. Je nach Verfahren wird dabei entweder die Hauterneuerung angeregt oder es werden unerwünschte Strukturen wie Pigmentflecken oder erweiterte Äderchen behandelt.",
         en: "In laser treatment, focused light of a specific wavelength is aimed precisely at the skin. Depending on the procedure, this either stimulates skin renewal or treats unwanted structures such as pigment spots or dilated vessels." } },
@@ -151,7 +150,6 @@ export const aestheticTreatments: AestheticTreatment[] = [
       { t: "p", text: {
         de: "Hyaluronsäure ist ein natürlicher Bestandteil der Haut. Als Filler polstert sie Falten auf, gibt Lippen und Wangen Volumen und glättet Konturen. Das Ergebnis ist sofort sichtbar.",
         en: "Hyaluronic acid is a natural component of the skin. As a filler it plumps wrinkles, gives volume to lips and cheeks and smooths contours. The result is visible immediately." } },
-      { t: "img", src: "aesthetik/kosmetische-aesthetische-therapie/treatment.jpg", alt: { de: "Hautberatung vor der Behandlung", en: "Skin consultation before the treatment" } },
       { t: "sub", text: { de: "PRP / Eigenblut (Vampir-Lifting)", en: "PRP / platelet-rich plasma (vampire lifting)" } },
       { t: "p", text: {
         de: "Aus einer kleinen Menge Eigenblut werden körpereigene Wachstumsfaktoren gewonnen und in die Haut eingebracht. Sie regen die Regeneration an und verbessern Spannkraft und Hautbild auf natürliche Weise.",

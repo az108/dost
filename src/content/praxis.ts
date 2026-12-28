@@ -6,5 +6,7 @@ export const praxis = {
   phone: "+49 8744 919990",
   mobile: "Handynummer folgt",
   email: "dost@silvamed.de",
+  /** Doctolib booking links. While empty, the buttons lead to /kontakt. */
+  doctolib: { video: "", visit: "" },
   hours: { de: "Nach Vereinbarung", en: "By appointment" },
 }

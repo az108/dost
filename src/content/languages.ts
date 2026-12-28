@@ -1,6 +1,6 @@
 /**
- * The "long tail" of languages offered in the switcher beyond the five reviewed
- * ones (de/en/es/fr/it). These are NOT hand- or Gemini-translated: when a
+ * The "long tail" of languages offered in the switcher beyond the two reviewed
+ * ones (de/en). These are NOT hand- or Gemini-translated: when a
  * visitor picks one we translate the page on their own device via the browser's
  * built-in Translator API (free, no server, no key), and where that is not
  * available we nudge them to their browser's own "translate this page" feature.
@@ -26,6 +26,9 @@ export interface AutoLang {
 }
 
 export const AUTO_LANGS: AutoLang[] = [
+  { code: "es", name: "Español", english: "Spanish", country: "ES" },
+  { code: "fr", name: "Français", english: "French", country: "FR" },
+  { code: "it", name: "Italiano", english: "Italian", country: "IT" },
   { code: "ar", name: "العربية", english: "Arabic", country: "SA", rtl: true },
   { code: "tr", name: "Türkçe", english: "Turkish", country: "TR" },
   { code: "ru", name: "Русский", english: "Russian", country: "RU" },

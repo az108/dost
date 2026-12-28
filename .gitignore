@@ -32,3 +32,10 @@ scripts/images/.gemini-profile/
 
 # Worker secrets (wrangler dev) — never commit a real key
 chat-worker/.dev.vars
+
+# Id of the Gemini chat used for translations
+scripts/.gemini-chat
+
+# Internal notes, not for the public repository
+docs/rechtscheck.md
+docs/pruefliste-dr-dost.md
