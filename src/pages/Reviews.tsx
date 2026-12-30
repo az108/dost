@@ -1,10 +1,9 @@
 import { useRef, useState } from "react"
-import { Link } from "react-router-dom"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useT } from "@/lib/i18n"
 import { useSeo } from "@/lib/useSeo"
+import { BookButton } from "@/components/site/BookButton"
 import { Container } from "@/components/site/Container"
 import { GradientBackdrop } from "@/components/site/GradientBackdrop"
 import { Reveal } from "@/components/site/Reveal"
@@ -12,7 +11,6 @@ import { ReviewCard } from "@/components/site/ReviewCard"
 import { Stars } from "@/components/site/Stars"
 import { reviews, type ReviewSource } from "@/content/reviews"
 import { useUi } from "@/content/ui"
-import { CONTACT_PATH } from "@/content/praxis"
 
 type Filter = "all" | ReviewSource
 
@@ -133,15 +131,10 @@ export default function Reviews() {
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-4xl font-extrabold">{ui.reviewsPage.ctaTitle}</h2>
             <p className="mt-4 text-lg text-body">{ui.reviewsPage.ctaText}</p>
-            <Link
-              to={CONTACT_PATH}
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-8 h-14 rounded-full bg-brand px-9 text-lg font-semibold text-white shadow-lg shadow-brand/30 hover:bg-brand/90",
-              )}
-            >
-              {ui.reviewsPage.ctaButton}
-            </Link>
+            <BookButton
+              label={ui.reviewsPage.ctaButton}
+              className="mt-8 h-14 px-9 text-lg font-semibold shadow-lg shadow-brand/30"
+            />
           </Reveal>
         </Container>
       </section>

@@ -1,10 +1,9 @@
 import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import { Container } from "@/components/site/Container"
+import { BookButton } from "@/components/site/BookButton"
 import { LanguageSwitch } from "@/components/site/LanguageSwitch"
-import { CONTACT_PATH, isInfoOnly, praxis } from "@/content/praxis"
+import { isInfoOnly, praxis } from "@/content/praxis"
 import { useUi } from "@/content/ui"
 import logo from "@/assets/wappen-drdost.webp"
 
@@ -49,16 +48,10 @@ export function Navbar() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <LanguageSwitch />
             {bookable && (
-              <Link
-                to={CONTACT_PATH}
-                className={cn(
-                  buttonVariants(),
-                  "hidden h-11 rounded-full px-4 text-base 2xl:px-6 font-semibold nav:inline-flex",
-                  "bg-brand text-white hover:bg-brand/90",
-                )}
-              >
-                {ui.nav.book}
-              </Link>
+              <BookButton
+                label={ui.nav.book}
+                className="hidden h-11 px-4 text-base 2xl:px-6 font-semibold nav:inline-flex"
+              />
             )}
             <button
               type="button"
@@ -94,13 +87,7 @@ export function Navbar() {
                 </Link>
               ))}
               {bookable && (
-                <Link
-                  to={CONTACT_PATH}
-                  onClick={() => setOpen(false)}
-                  className={cn(buttonVariants(), "mt-2 w-fit rounded-full bg-brand px-6 text-white hover:bg-brand/90")}
-                >
-                  {ui.nav.book}
-                </Link>
+                <BookButton label={ui.nav.book} className="mt-2 h-11 w-fit px-6 text-base" />
               )}
             </div>
           </Container>

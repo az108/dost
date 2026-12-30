@@ -43,6 +43,12 @@ export const LANGS = ["de", "en"] as const satisfies readonly Lang[]
  */
 export const SEEDED_LANGS = ["es", "fr", "it"] as const satisfies readonly Lang[]
 
+/**
+ * Whether visitors can pick the automatic languages. Off: es/fr/it are not
+ * complete, and the others need the Worker's Gemini key. Only `LANGS` show.
+ */
+export const AUTO_LANGS_ENABLED: boolean = false
+
 /** Languages written right-to-left (drives <html dir>). */
 export const RTL_LANGS = new Set<Lang>(["ar"])
 
@@ -54,7 +60,7 @@ export function isSeededLang(code: string): code is (typeof SEEDED_LANGS)[number
   return (SEEDED_LANGS as readonly string[]).includes(code)
 }
 export function isAutoLang(code: string): boolean {
-  return autoLangByCode.has(code)
+  return AUTO_LANGS_ENABLED && autoLangByCode.has(code)
 }
 export function isValidLang(code: string | null | undefined): boolean {
   return !!code && (isStaticLang(code) || isAutoLang(code))

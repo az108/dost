@@ -93,7 +93,7 @@ export function buildKnowledgeDocs(): KnowledgeDoc[] {
     })
   }
 
-  const contact = [praxis.address, praxis.phone, praxis.mobile, praxis.email]
+  const contact = [praxis.address, praxis.phone, praxis.mobile]
     .filter((v) => v && !/folgt/i.test(v))
     .join(" · ")
   docs.push({

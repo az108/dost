@@ -14,7 +14,6 @@ export function Kontakt({ form = false }: { form?: boolean }) {
     { label: ui.contact.address, value: praxis.address },
     { label: ui.contact.phone, value: praxis.phone, href: `tel:${praxis.phone.replace(/\s/g, "")}` },
     { label: ui.contact.mobile, value: praxis.mobile },
-    { label: ui.contact.email, value: praxis.email, href: `mailto:${praxis.email}` },
     { label: ui.contact.hours, value: t(praxis.hours) },
     // Only show fields that are actually filled in (hide "… folgt" placeholders).
   ].filter((r) => r.value && !/folgt/i.test(r.value))
@@ -35,7 +34,7 @@ export function Kontakt({ form = false }: { form?: boolean }) {
         </Reveal>
         <Reveal delay={0.15}>
           <Card className="mt-12 bg-white shadow-md">
-            <CardContent className="grid gap-x-12 gap-y-8 p-8 sm:grid-cols-2 xl:grid-cols-4">
+            <CardContent className="grid gap-x-12 gap-y-8 p-8 sm:grid-cols-2 lg:grid-cols-3">
               {rows.map((r) => (
                 <div key={r.label}>
                   <p className="text-sm uppercase tracking-widest text-neutral-500">{r.label}</p>

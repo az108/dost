@@ -3,12 +3,12 @@ import { motion, useReducedMotion } from "motion/react"
 import { ArrowRight, MessageCircle } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { BookButton } from "@/components/site/BookButton"
 import { Container } from "@/components/site/Container"
 import { GradientBackdrop } from "@/components/site/GradientBackdrop"
 import { SearchBox } from "@/components/site/SearchBox"
 import { Stars } from "@/components/site/Stars"
 import { useUi } from "@/content/ui"
-import { CONTACT_PATH } from "@/content/praxis"
 import { allDiseases } from "@/content/treatments"
 import heroFoto from "@/assets/galerie/sprechzimmer-05.jpg"
 import wappen from "@/assets/wappen-drdost.webp"
@@ -47,15 +47,10 @@ export function Hero() {
             <p className="mt-6 max-w-xl text-xl text-body">{ui.hero.sub}</p>
             <div className="mt-9 flex flex-wrap items-center gap-5 sm:gap-8">
               {/* Booking keeps the brand (primary) magenta, on the left, calm. */}
-              <Link
-                to={CONTACT_PATH}
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "h-14 rounded-full bg-brand px-9 text-lg font-semibold text-white shadow-lg shadow-brand/30 hover:bg-brand/90",
-                )}
-              >
-                {ui.hero.book}
-              </Link>
+              <BookButton
+                label={ui.hero.book}
+                className="h-14 px-9 text-lg font-semibold shadow-lg shadow-brand/30"
+              />
               {/* "Discover treatments" — the button we want pressed — in the
                   mint/green secondary colour with a calm, slow breathing halo (also
                   green) to draw the eye, set apart to the right by the larger gap. */}

@@ -1,8 +1,7 @@
-import { Link, useParams } from "react-router-dom"
+import { useParams } from "react-router-dom"
 import type { TopicEntry } from "@/content/types"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import { CONTACT_PATH, isInfoOnly } from "@/content/praxis"
+import { BookButton } from "@/components/site/BookButton"
+import { isInfoOnly } from "@/content/praxis"
 import { useSeo } from "@/lib/useSeo"
 import { useTx } from "@/lib/i18n"
 import { useUi } from "@/content/ui"
@@ -55,15 +54,7 @@ export default function TopicDetail({
             ))}
           </div>
           {!isInfoOnly(`${basePath}/${entry.slug}`) && (
-            <Link
-              to={CONTACT_PATH}
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "mt-12 rounded-full bg-brand text-white hover:bg-brand/90",
-              )}
-            >
-              {ui.topic.book}
-            </Link>
+            <BookButton label={ui.topic.book} className="mt-12 h-11 px-6 text-base" />
           )}
         </article>
       </div>

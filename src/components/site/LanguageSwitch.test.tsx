@@ -16,21 +16,15 @@ function openList() {
 }
 
 describe("LanguageSwitch", () => {
-  it("lists the reviewed languages and the long-tail languages", () => {
+  it("offers only the fully translated languages, without a search box", () => {
     const list = openList()
-    // Reviewed
-    expect(list.getByText("Deutsch")).toBeTruthy()
-    expect(list.getByText("Italiano")).toBeTruthy()
-    // Long-tail (on-device translated)
-    expect(list.getByText("हिन्दी")).toBeTruthy()
-    expect(list.getByText("中文")).toBeTruthy()
+    expect(list.getAllByRole("option").map((o) => o.textContent)).toEqual(["Deutsch", "English"])
+    expect(screen.queryByRole("textbox")).toBeNull()
   })
 
-  it("filters the list by the search box", () => {
-    const list = openList()
-    fireEvent.change(screen.getByRole("textbox"), { target: { value: "hindi" } })
-    expect(list.getByText("हिन्दी")).toBeTruthy()
-    expect(list.queryByText("Deutsch")).toBeNull()
-    expect(list.queryByText("中文")).toBeNull()
+  it("returns a visitor with a hidden language to German", () => {
+    window.localStorage.setItem("dost-lang", "fr")
+    openList()
+    expect(document.documentElement.lang).toBe("de")
   })
 })

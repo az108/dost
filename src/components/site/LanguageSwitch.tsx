@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { ChevronDown, Search } from "lucide-react"
-import { useLang, LANGS, isStaticLang, AUTO_LANGS, type Lang } from "@/lib/i18n"
+import { useLang, LANGS, isStaticLang, AUTO_LANGS, AUTO_LANGS_ENABLED, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { useUi } from "@/content/ui"
 import { Flag, CountryFlag } from "./Flags"
@@ -18,6 +18,7 @@ const LANG_NAMES: Record<Lang, string> = {
 }
 
 const REVIEWED = LANGS as readonly Lang[]
+const AUTO = AUTO_LANGS_ENABLED ? AUTO_LANGS : []
 
 /**
  * Header language picker. Shows the active language as flag + name and opens a
@@ -62,13 +63,13 @@ export function LanguageSwitch({ className }: { className?: string }) {
   const more = useMemo(
     () =>
       q
-        ? AUTO_LANGS.filter(
+        ? AUTO.filter(
             (l) =>
               l.name.toLowerCase().includes(q) ||
               l.english.toLowerCase().includes(q) ||
               l.code.toLowerCase().includes(q),
           )
-        : AUTO_LANGS,
+        : AUTO,
     [q],
   )
 
@@ -106,21 +107,23 @@ export function LanguageSwitch({ className }: { className?: string }) {
 
       {open && (
         <div className="absolute end-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl">
-          {/* Search filter */}
-          <div className="border-b border-neutral-100 p-2">
-            <div className="flex items-center gap-2 rounded-xl bg-neutral-100 px-3 py-2">
-              <Search className="size-4 shrink-0 text-neutral-400" aria-hidden="true" />
-              <input
-                type="text"
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={ui.nav.langLabel}
-                aria-label={ui.nav.langLabel}
-                className="w-full bg-transparent text-sm text-ink placeholder:text-neutral-400 focus:outline-none"
-              />
+          {/* Search filter, pointless for a handful of languages */}
+          {AUTO.length > 0 && (
+            <div className="border-b border-neutral-100 p-2">
+              <div className="flex items-center gap-2 rounded-xl bg-neutral-100 px-3 py-2">
+                <Search className="size-4 shrink-0 text-neutral-400" aria-hidden="true" />
+                <input
+                  type="text"
+                  autoFocus
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={ui.nav.langLabel}
+                  aria-label={ui.nav.langLabel}
+                  className="w-full bg-transparent text-sm text-ink placeholder:text-neutral-400 focus:outline-none"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           <ul role="listbox" aria-label={ui.nav.langLabel} className="max-h-[60vh] overflow-auto p-1.5">
             {reviewed.map((code) => (

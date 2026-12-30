@@ -1,12 +1,12 @@
 import { useRef } from "react"
 import { Link } from "react-router-dom"
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
+import { BookButton } from "@/components/site/BookButton"
 import { Reveal } from "@/components/site/Reveal"
 import { Container } from "@/components/site/Container"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useUi } from "@/content/ui"
-import { CONTACT_PATH } from "@/content/praxis"
 import { arzt } from "@/content/arzt"
 import klinikFoto from "@/assets/galerie/dr-dost-schreibtisch.jpg"
 
@@ -85,12 +85,10 @@ export function AboutDost({ showMore = true }: { showMore?: boolean }) {
                     <h3 className="mt-4 text-2xl font-bold text-ink">{ui.about.hoursTitle}</h3>
                     <p className="mt-1 text-lg text-body">{ui.about.hoursValue}</p>
                   </div>
-                  <Link
-                    to={CONTACT_PATH}
-                    className={cn(buttonVariants(), "mt-5 h-auto min-h-11 w-fit max-w-full rounded-full bg-brand px-5 py-2 text-base whitespace-normal text-white hover:bg-brand/90")}
-                  >
-                    {ui.about.book}
-                  </Link>
+                  <BookButton
+                    label={ui.about.book}
+                    className="mt-5 h-auto min-h-11 w-fit max-w-full px-5 py-2 text-base whitespace-normal"
+                  />
                 </div>
               </Reveal>
 

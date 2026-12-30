@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { MemoryRouter } from "react-router-dom"
 import { AppRoutes } from "./App"
@@ -95,6 +95,22 @@ describe("routes", () => {
     for (const path of ["/aesthetik", `/aesthetik/${aestheticTreatments[0].slug}`, "/fachbereiche/aesthetische-medizin"]) {
       const { container, unmount } = renderAt(path)
       expect(container.querySelectorAll('a[href*="kontakt"]').length, path).toBe(0)
+      unmount()
+    }
+  })
+
+  it("does not let anyone book yet and says so on hover", () => {
+    for (const path of ["/", "/ueber-uns", "/bewertungen", `/fachbereiche/${fachbereiche[0].slug}`]) {
+      const { container, unmount } = renderAt(path)
+      const buttons = screen.getAllByRole("button", { name: /Termin buchen/ })
+      expect(container.querySelectorAll('a[href*="kontakt"]').length, path).toBe(0)
+      for (const b of buttons) {
+        expect(b).toHaveAttribute("aria-disabled", "true")
+        const soon = within(b).getByText("Bald verfügbar")
+        expect(soon).toHaveClass("opacity-0")
+        fireEvent.mouseEnter(b)
+        expect(soon).not.toHaveClass("opacity-0")
+      }
       unmount()
     }
   })
