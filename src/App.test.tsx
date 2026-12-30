@@ -85,7 +85,8 @@ describe("routes", () => {
   it("has the contact details on the about page and no contact page any more", () => {
     renderAt("/kontakt")
     expect(screen.getByRole("heading", { level: 2, name: /Kontakt|Termin/ })).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: "Nachricht senden" })).toBeInTheDocument()
+    expect(document.querySelector("main form")).toBeNull()
+    expect(document.querySelector('a[href^="mailto:"]')).toBeNull()
     const nav = screen.getByRole("navigation", { name: "Hauptnavigation" })
     expect(nav.querySelector('a[href="/kontakt"]')).toBeNull()
     expect(nav.querySelector('a[href="/galerie"]')).not.toBeNull()

@@ -1,4 +1,3 @@
-import { ContactForm } from "@/components/site/ContactForm"
 import { Reveal } from "@/components/site/Reveal"
 import { Container } from "@/components/site/Container"
 import { Card, CardContent } from "@/components/ui/card"
@@ -6,8 +5,8 @@ import { praxis } from "@/content/praxis"
 import { useUi } from "@/content/ui"
 import { useT } from "@/lib/i18n"
 
-/** Address, phone and hours. The about page adds the form. */
-export function Kontakt({ form = false }: { form?: boolean }) {
+/** Address, phone and hours. */
+export function Kontakt() {
   const ui = useUi()
   const t = useT()
   const rows = [
@@ -55,12 +54,6 @@ export function Kontakt({ form = false }: { form?: boolean }) {
             </CardContent>
           </Card>
         </Reveal>
-        {form && (
-          <Reveal className="mt-12 max-w-3xl">
-            <h3 className="mb-6 text-2xl font-bold text-ink">{ui.contact.form.title}</h3>
-            <ContactForm />
-          </Reveal>
-        )}
       </Container>
     </section>
   )

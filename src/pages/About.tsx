@@ -24,7 +24,7 @@ export default function About() {
       </section>
       <AboutDost showMore={false} />
       <Arzt />
-      <Kontakt form />
+      <Kontakt />
     </main>
   )
 }

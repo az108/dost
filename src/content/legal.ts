@@ -160,9 +160,9 @@ export const legal: { impressum: Loc<LegalBlock[]>; datenschutz: Loc<LegalBlock[
         ],
       },
       {
-        heading: "4. Kontakt per E-Mail, Formular oder Telefon",
+        heading: "4. Kontakt per E-Mail oder Telefon",
         body: [
-          "Das Kontaktformular öffnet Ihr eigenes E-Mail-Programm. Die Website selbst speichert und überträgt Ihre Eingaben nicht. Erst wenn Sie die E-Mail absenden, erhalten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht.",
+          "Wenn Sie uns eine E-Mail schreiben oder anrufen, erhalten wir die Angaben, die Sie uns dabei mitteilen, zum Beispiel Ihren Namen, Ihre E-Mail-Adresse oder Telefonnummer und Ihr Anliegen.",
           "Wir verwenden diese Angaben, um Ihre Anfrage zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um eine Behandlung oder deren Anbahnung geht, sonst unser berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO). Gesundheitsangaben verarbeiten wir für Ihre Versorgung nach Art. 9 Abs. 2 lit. h DSGVO in Verbindung mit § 22 Abs. 1 Nr. 1 lit. b BDSG.",
           "E-Mails sind auf dem Transportweg nicht durchgehend geschützt. Schicken Sie uns vertrauliche Gesundheitsdaten deshalb nicht per E-Mail, sondern rufen Sie uns an.",
           "Wir löschen Anfragen, wenn sie erledigt sind und keine Aufbewahrungspflicht besteht. Was zur Behandlung gehört, kommt in die Patientenakte. Diese müssen wir nach § 630f BGB in der Regel 10 Jahre nach Abschluss der Behandlung aufbewahren.",
@@ -241,9 +241,9 @@ export const legal: { impressum: Loc<LegalBlock[]>; datenschutz: Loc<LegalBlock[
         ],
       },
       {
-        heading: "4. Contact by email, form or phone",
+        heading: "4. Contact by email or phone",
         body: [
-          "The contact form opens your own email program. The website itself neither stores nor transmits what you enter. Only when you send the email do we receive your name, email address and message.",
+          "If you email or call us, we receive the information you give us, for example your name, your email address or phone number and what your enquiry is about.",
           "We use this information to deal with your enquiry. The legal basis is Art. 6(1)(b) GDPR where treatment or its preparation is concerned, otherwise our legitimate interest in answering you (Art. 6(1)(f) GDPR). We process health information for your care under Art. 9(2)(h) GDPR in conjunction with section 22(1) no. 1(b) of the German Federal Data Protection Act (BDSG).",
           "Emails are not protected end to end on their way. Please do not send us confidential health data by email, call us instead.",
           "We delete enquiries once they are settled and no retention duty applies. Anything that belongs to your treatment goes into the patient file, which we must generally keep for 10 years after the end of treatment (section 630f of the German Civil Code).",
