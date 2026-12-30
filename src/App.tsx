@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { LanguageProvider } from "@/lib/i18n"
 import { basename } from "@/lib/basename"
 import { ScrollManager } from "@/components/site/ScrollManager"
@@ -12,7 +12,7 @@ import DiseaseDetail from "@/pages/DiseaseDetail"
 import Aesthetik from "@/pages/Aesthetik"
 import AesthetikDetail from "@/pages/AesthetikDetail"
 import About from "@/pages/About"
-import Contact from "@/pages/Contact"
+import { CONTACT_PATH } from "@/content/praxis"
 import Reviews from "@/pages/Reviews"
 import Galerie from "@/pages/Galerie"
 import TopicDetail from "@/pages/TopicDetail"
@@ -42,7 +42,7 @@ export function AppRoutes() {
         <Route path="/ueber-uns" element={<About />} />
         <Route path="/bewertungen" element={<Reviews />} />
         <Route path="/galerie" element={<Galerie />} />
-        <Route path="/kontakt" element={<Contact />} />
+        <Route path="/kontakt" element={<Navigate to={CONTACT_PATH} replace />} />
 
         <Route
           path="/fachbereiche/:slug"

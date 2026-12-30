@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom"
 import type { TopicEntry } from "@/content/types"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { CONTACT_PATH, isInfoOnly } from "@/content/praxis"
 import { useSeo } from "@/lib/useSeo"
 import { useTx } from "@/lib/i18n"
 import { useUi } from "@/content/ui"
@@ -53,15 +54,17 @@ export default function TopicDetail({
               <p key={i}>{tx(p)}</p>
             ))}
           </div>
-          <Link
-            to="/#kontakt"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "mt-12 rounded-full bg-brand text-white hover:bg-brand/90",
-            )}
-          >
-            {ui.topic.book}
-          </Link>
+          {!isInfoOnly(`${basePath}/${entry.slug}`) && (
+            <Link
+              to={CONTACT_PATH}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "mt-12 rounded-full bg-brand text-white hover:bg-brand/90",
+              )}
+            >
+              {ui.topic.book}
+            </Link>
+          )}
         </article>
       </div>
     </main>

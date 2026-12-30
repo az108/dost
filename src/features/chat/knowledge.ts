@@ -10,7 +10,7 @@ import {
   type Disease,
 } from "@/content/treatments"
 import { aestheticTreatments } from "@/content/aesthetik"
-import { praxis } from "@/content/praxis"
+import { CONTACT_PATH, praxis } from "@/content/praxis"
 import { arzt } from "@/content/arzt"
 
 export interface KnowledgeDoc {
@@ -98,7 +98,7 @@ export function buildKnowledgeDocs(): KnowledgeDoc[] {
     .join(" · ")
   docs.push({
     id: "practice:info",
-    url: "/kontakt",
+    url: CONTACT_PATH,
     titleDe: "Praxis & Kontakt",
     titleEn: "Practice & Contact",
     keywords: `${praxis.brand} ${arzt.name} Kontakt contact Termin appointment Sprechzeiten hours`,

@@ -8,6 +8,7 @@ import { GradientBackdrop } from "@/components/site/GradientBackdrop"
 import { SearchBox } from "@/components/site/SearchBox"
 import { Stars } from "@/components/site/Stars"
 import { useUi } from "@/content/ui"
+import { CONTACT_PATH } from "@/content/praxis"
 import { allDiseases } from "@/content/treatments"
 import heroFoto from "@/assets/galerie/sprechzimmer-05.jpg"
 import wappen from "@/assets/wappen-drdost.webp"
@@ -32,8 +33,8 @@ export function Hero() {
             <img
               src={wappen}
               alt="Wappen der Praxis Dr. Dost"
-              width={401}
-              height={512}
+              width={384}
+              height={493}
               className="mb-7 h-28 w-auto drop-shadow-[0_12px_24px_rgba(176,124,40,0.28)] md:h-32 lg:h-36"
             />
             <p className="text-base font-semibold uppercase tracking-[0.2em] text-info-ink">
@@ -47,7 +48,7 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-5 sm:gap-8">
               {/* Booking keeps the brand (primary) magenta, on the left, calm. */}
               <Link
-                to="/kontakt"
+                to={CONTACT_PATH}
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "h-14 rounded-full bg-brand px-9 text-lg font-semibold text-white shadow-lg shadow-brand/30 hover:bg-brand/90",

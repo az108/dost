@@ -12,6 +12,7 @@ import { ReviewCard } from "@/components/site/ReviewCard"
 import { Stars } from "@/components/site/Stars"
 import { reviews, type ReviewSource } from "@/content/reviews"
 import { useUi } from "@/content/ui"
+import { CONTACT_PATH } from "@/content/praxis"
 
 type Filter = "all" | ReviewSource
 
@@ -133,7 +134,7 @@ export default function Reviews() {
             <h2 className="text-4xl font-extrabold">{ui.reviewsPage.ctaTitle}</h2>
             <p className="mt-4 text-lg text-body">{ui.reviewsPage.ctaText}</p>
             <Link
-              to="/kontakt"
+              to={CONTACT_PATH}
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "mt-8 h-14 rounded-full bg-brand px-9 text-lg font-semibold text-white shadow-lg shadow-brand/30 hover:bg-brand/90",

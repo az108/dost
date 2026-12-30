@@ -90,16 +90,16 @@ export function LanguageSwitch({ className }: { className?: string }) {
         aria-expanded={open}
         aria-label={ui.nav.langLabel}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white py-2 pe-2 ps-2.5 text-sm font-semibold text-ink transition-colors hover:border-brand/40 hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1"
+        className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand/40 hover:bg-brand-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1"
       >
         {activeStatic ? (
           <Flag code={lang} className="h-4 w-6" />
         ) : (
           <CountryFlag country={activeAuto?.country ?? ""} className="w-6" />
         )}
-        <span className="hidden sm:inline">{activeName}</span>
+        <span className="hidden sm:inline nav:max-2xl:hidden">{activeName}</span>
         <ChevronDown
-          className={cn("size-4 text-neutral-500 transition-transform", open && "rotate-180")}
+          className={cn("size-4 text-neutral-500 transition-transform max-sm:hidden", open && "rotate-180")}
           aria-hidden="true"
         />
       </button>

@@ -22,7 +22,6 @@ export function allRoutes(): string[] {
     "/ueber-uns",
     "/bewertungen",
     "/galerie",
-    "/kontakt",
     ...fachbereiche.map((f) => `/fachbereiche/${f.slug}`),
     "/impressum",
     "/datenschutz",

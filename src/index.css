@@ -38,6 +38,9 @@
   --color-body: #464E61;
   --color-wash: #FDEFEF;
 
+  /* From here on the full menu, language and booking fit in one row. */
+  --breakpoint-nav: 87.5rem;
+
   --font-display: "Heebo Variable", system-ui, sans-serif;
   --font-sans: "Roboto", system-ui, sans-serif;
 }

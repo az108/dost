@@ -1,9 +1,7 @@
-import { Link, useParams } from "react-router-dom"
+import { useParams } from "react-router-dom"
 import { Container } from "@/components/site/Container"
 import { Reveal } from "@/components/site/Reveal"
 import { Breadcrumbs } from "@/components/site/Breadcrumbs"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import NotFound from "@/pages/NotFound"
 import { useT } from "@/lib/i18n"
 import { useUi } from "@/content/ui"
@@ -105,19 +103,6 @@ export default function AesthetikDetail() {
               </div>
             </Reveal>
           )}
-
-          <Reveal delay={0.08}>
-            <div className="mt-14 rounded-3xl bg-brand p-8 text-white shadow-xl shadow-brand/20 sm:p-10">
-              <h2 className="text-2xl font-bold text-white">{ui.aesthetic.detailCtaTitle}</h2>
-              <p className="mt-2 max-w-xl text-white/85">{ui.aesthetic.detailCtaText}</p>
-              <Link
-                to="/kontakt"
-                className={cn(buttonVariants({ size: "lg" }), "mt-6 rounded-full bg-mint px-8 text-emerald-950 hover:bg-mint/90")}
-              >
-                {ui.aesthetic.cta}
-              </Link>
-            </div>
-          </Reveal>
         </Container>
       </section>
     </main>

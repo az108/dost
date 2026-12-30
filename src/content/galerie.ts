@@ -20,6 +20,11 @@ function altFor(path: string): Loc {
       de: "Dr. med. univ. (Wien) Dost Mohammad an seinem Schreibtisch",
       en: "Dr. med. univ. (Wien) Dost Mohammad at his desk",
     }
+  if (name.startsWith("arzt-in-der-praxis"))
+    return {
+      de: "Dr. med. univ. (Wien) Dost Mohammad in seiner Praxis",
+      en: "Dr. med. univ. (Wien) Dost Mohammad at his practice",
+    }
   if (name.startsWith("behandlungsraum"))
     return {
       de: "Behandlungsraum der Praxis Dr. Dost mit medizinischen Geräten",

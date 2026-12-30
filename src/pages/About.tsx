@@ -3,6 +3,7 @@ import { Reveal } from "@/components/site/Reveal"
 import { GradientBackdrop } from "@/components/site/GradientBackdrop"
 import { AboutDost } from "@/sections/AboutDost"
 import { Arzt } from "@/sections/Arzt"
+import { Kontakt } from "@/sections/Kontakt"
 import { useUi } from "@/content/ui"
 import { useSeo } from "@/lib/useSeo"
 
@@ -23,6 +24,7 @@ export default function About() {
       </section>
       <AboutDost showMore={false} />
       <Arzt />
+      <Kontakt form />
     </main>
   )
 }

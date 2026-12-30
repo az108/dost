@@ -16,6 +16,8 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   const { messages, status, error, send } = useChat()
   const [input, setInput] = useState("")
   const [consent, setConsent] = useState(agreed)
+  // The details (providers, USA, health data) are in the privacy policy, section 5.
+  const [beforeLink, afterLink = ""] = ui.chat.consentText.split("{link}")
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -158,7 +160,13 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
       ) : (
         <div className="flex-1 overflow-y-auto px-4 py-5">
           <p className="font-semibold text-ink">{ui.chat.consentTitle}</p>
-          <p className="mt-2 text-base text-body">{ui.chat.consentText}</p>
+          <p className="mt-2 text-base text-body">
+            {beforeLink}
+            <Link to="/datenschutz" onClick={onClose} className="font-semibold text-brand-ink underline underline-offset-2">
+              {ui.chat.consentLink}
+            </Link>
+            {afterLink}
+          </p>
           <button
             type="button"
             onClick={start}
@@ -166,13 +174,6 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           >
             {ui.chat.consentButton}
           </button>
-          <Link
-            to="/datenschutz"
-            onClick={onClose}
-            className="mt-4 block text-center text-base text-brand-ink underline underline-offset-2"
-          >
-            {ui.chat.consentLink}
-          </Link>
         </div>
       )}
     </motion.div>

@@ -6,6 +6,7 @@ import { Container } from "@/components/site/Container"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useUi } from "@/content/ui"
+import { CONTACT_PATH } from "@/content/praxis"
 import { arzt } from "@/content/arzt"
 import klinikFoto from "@/assets/galerie/dr-dost-schreibtisch.jpg"
 
@@ -85,7 +86,7 @@ export function AboutDost({ showMore = true }: { showMore?: boolean }) {
                     <p className="mt-1 text-lg text-body">{ui.about.hoursValue}</p>
                   </div>
                   <Link
-                    to="/kontakt"
+                    to={CONTACT_PATH}
                     className={cn(buttonVariants(), "mt-5 h-auto min-h-11 w-fit max-w-full rounded-full bg-brand px-5 py-2 text-base whitespace-normal text-white hover:bg-brand/90")}
                   >
                     {ui.about.book}

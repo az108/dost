@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { MemoryRouter } from "react-router-dom"
 import { AppRoutes } from "./App"
+import { aestheticTreatments } from "./content/aesthetik"
 import { fachbereiche } from "./content/fachbereiche"
 import { treatmentAreas } from "./content/treatments"
 
@@ -45,14 +46,14 @@ describe("routes", () => {
     expect(screen.getAllByText(new RegExp(area.diseases[0].title.de, "i")).length).toBeGreaterThan(0)
   })
 
-  it("renders a disease page with its ICD-10 code", () => {
+  it("renders a disease page with its ICD-10 code", async () => {
     const area = treatmentAreas.find((a) => a.diseases.length > 0)!
     const disease = area.diseases[0]
     renderAt(`/behandlungen/${area.slug}/${disease.slug}`)
     expect(
       screen.getAllByRole("heading", { name: new RegExp(disease.title.de, "i") }).length,
     ).toBeGreaterThan(0)
-    expect(screen.getAllByText(new RegExp(disease.icd10, "i")).length).toBeGreaterThan(0)
+    expect((await screen.findAllByText(new RegExp(disease.icd10, "i"))).length).toBeGreaterThan(0)
   })
 
   it("renders a detail page for every Fachbereich", () => {
@@ -77,6 +78,23 @@ describe("routes", () => {
     for (const path of ["/gibt-es-nicht", "/behandlungen/unbekanntes-gebiet", "/behandlungen/atemwege-hno/unbekannt"]) {
       const { unmount } = renderAt(path)
       expect(screen.getByRole("heading", { name: /Seite nicht gefunden/i })).toBeInTheDocument()
+      unmount()
+    }
+  })
+
+  it("has the contact details on the about page and no contact page any more", () => {
+    renderAt("/kontakt")
+    expect(screen.getByRole("heading", { level: 2, name: /Kontakt|Termin/ })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Nachricht senden" })).toBeInTheDocument()
+    const nav = screen.getByRole("navigation", { name: "Hauptnavigation" })
+    expect(nav.querySelector('a[href="/kontakt"]')).toBeNull()
+    expect(nav.querySelector('a[href="/galerie"]')).not.toBeNull()
+  })
+
+  it("offers no appointment on the aesthetics pages", () => {
+    for (const path of ["/aesthetik", `/aesthetik/${aestheticTreatments[0].slug}`, "/fachbereiche/aesthetische-medizin"]) {
+      const { container, unmount } = renderAt(path)
+      expect(container.querySelectorAll('a[href*="kontakt"]').length, path).toBe(0)
       unmount()
     }
   })

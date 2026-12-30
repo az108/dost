@@ -2,8 +2,6 @@ import { Link } from "react-router-dom"
 import { Container } from "@/components/site/Container"
 import { Reveal } from "@/components/site/Reveal"
 import { GradientBackdrop } from "@/components/site/GradientBackdrop"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import { useT } from "@/lib/i18n"
 import { useUi } from "@/content/ui"
 import { useSeo } from "@/lib/useSeo"
@@ -29,12 +27,6 @@ export default function Aesthetik() {
             <p className="text-base font-semibold uppercase tracking-[0.2em] text-brand">{ui.aesthetic.eyebrow}</p>
             <h1 className="mt-3 text-5xl font-extrabold md:text-6xl">{ui.aesthetic.title}</h1>
             <p className="mt-5 text-xl text-body">{ui.aesthetic.intro}</p>
-            <Link
-              to="/kontakt"
-              className={cn(buttonVariants({ size: "lg" }), "mt-8 rounded-full bg-brand px-8 text-white hover:bg-brand/90")}
-            >
-              {ui.aesthetic.cta}
-            </Link>
           </Reveal>
         </Container>
       </section>

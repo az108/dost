@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="border-t border-neutral-200 bg-neutral-50">
       <Container>
-        <div className="flex flex-col items-center justify-between gap-4 py-10 text-sm text-neutral-500 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-10 pb-28 text-sm text-neutral-500 md:flex-row">
           <p>
             © {new Date().getFullYear()} {praxis.brand} · {ui.footer.rights}
           </p>

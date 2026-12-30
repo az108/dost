@@ -794,24 +794,24 @@
   ],
   "galerie": [
     {
-      "image": "galerie/arzt-am-schreibtisch-01.jpg",
+      "image": "galerie/arzt-am-schreibtisch-03.jpg",
       "alt": {
         "de": "Dr. med. univ. (Wien) Dost Mohammad an seinem Schreibtisch",
         "en": "Dr. med. univ. (Wien) Dost Mohammad at his desk"
       }
     },
     {
-      "image": "galerie/arzt-am-schreibtisch-02.jpg",
+      "image": "galerie/arzt-am-schreibtisch-04.jpg",
       "alt": {
         "de": "Dr. med. univ. (Wien) Dost Mohammad an seinem Schreibtisch",
         "en": "Dr. med. univ. (Wien) Dost Mohammad at his desk"
       }
     },
     {
-      "image": "galerie/behandlungsraum-01.jpg",
+      "image": "galerie/arzt-in-der-praxis-01.jpg",
       "alt": {
-        "de": "Behandlungsraum der Praxis Dr. Dost mit medizinischen Geräten",
-        "en": "Treatment room at Dr. Dost's practice with medical equipment"
+        "de": "Dr. med. univ. (Wien) Dost Mohammad in seiner Praxis",
+        "en": "Dr. med. univ. (Wien) Dost Mohammad at his practice"
       }
     },
     {
